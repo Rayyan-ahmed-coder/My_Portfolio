@@ -1,4 +1,5 @@
 import React from "react";
+import { CornerRightUp } from "lucide-react";
 
 export default function SiteFooter(): React.JSX.Element {
   return (
@@ -16,7 +17,12 @@ export default function SiteFooter(): React.JSX.Element {
           <p>
             <span aria-hidden="true">©</span> {new Date().getFullYear()} Rayyan Ahmed. Built with care.
           </p>
-          <a href="#home">Back to top ↑</a>
+          <a href="#home" className="footer-scroll-to-top">
+            Back to top
+            <span>
+              <CornerRightUp size={13} />
+            </span>
+          </a>
         </div>
       </div>
     </footer>

@@ -5,10 +5,10 @@ import { render, screen, within } from "@testing-library/react";
 import Features from "./Features.tsx";
 
 describe("Features section", () => {
-  it("shows all four portfolio principles and their supporting points", () => {
+  it("show all four portfolio principles and their supporting points", () => {
     render(<Features />);
 
-    expect(screen.getByRole("heading", { name: /Good work is more than good looks/i })).toBeDefined();
+    expect(screen.getByRole("heading", { name: /Good work is more than good looks/i, level: 2 })).toBeDefined();
 
     const cards = screen.getAllByRole("article");
     expect(cards).toHaveLength(4);

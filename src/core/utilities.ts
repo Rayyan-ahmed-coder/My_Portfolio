@@ -1,10 +1,3 @@
-/**
- * @file utilities.ts
- * @description Micro-optimized DOM proxies, scheduling lifecycles, and fast event bridges.
- * @version 1.0.4
- * @author Rayyan Ahmed
- */
-
 export type ParentNodeLike = Document | DocumentFragment | Element;
 
 /**
@@ -36,16 +29,26 @@ export const $$ = <E extends Element = HTMLElement>(s: string, p: ParentNodeLike
  */
 export const clamp = (v: number, min: number, max: number): number => (v < min ? min : v > max ? max : v);
 
+export function isMacPlatform(): boolean {
+  if (typeof navigator === "undefined") return false;
+
+  const nav = navigator as Navigator & {
+    userAgentData?: { platform?: string };
+  };
+
+  const platform = nav.userAgentData?.platform || navigator.platform || navigator.userAgent || "";
+
+  return /mac|iphone|ipad|ipod/i.test(platform);
+}
+
 const mqCache = new Map<string, MediaQueryList | null>();
 
 /**
  * Evaluates system media queries using a local cache buffer to protect RAM.
- * @param q Target CSS Media Query rule layout.
  * @returns Active window media query tracker connection state.
  */
 export const mediaQuery = (q: string): MediaQueryList | null => {
   if (typeof window === "undefined" || !window.matchMedia) return null;
-
   let cached = mqCache.get(q);
   if (cached === undefined) {
     cached = window.matchMedia(q);
@@ -57,11 +60,7 @@ export const mediaQuery = (q: string): MediaQueryList | null => {
 /** Purges the internal media query cache mapping to reclaim memory. */
 export const clearMediaQueryCache = (): void => mqCache.clear();
 
-/**
- * Confirms if a specified CSS media layout constraint validates as true.
- * @param q Target media condition match sequence.
- * @returns True if active browser window context conforms to media specification.
- */
+/** Confirms if a specified CSS media layout constraint validates as true. */
 export const matchesMedia = (q: string): boolean => mediaQuery(q)?.matches ?? false;
 
 export const MOBILE_QUERY = "(max-width: 850px)";
@@ -78,11 +77,7 @@ export const prefersReducedMotion = (): boolean => matchesMedia(REDUCED_MOTION_Q
 /** Defers asynchronous loops to synchronize smoothly with the next display repaint frame. */
 export const nextFrame = (): Promise<number> => new Promise((r) => requestAnimationFrame(r));
 
-/**
- * Postpones low-priority execution routines until the main thread hits an idle state.
- * @param cb Core execution callback function routing line.
- * @param timeout Allocation timeframe cutoff point before forcing task execution.
- */
+/** Postpones low-priority execution routines until the main thread hits an idle state. */
 export const onIdle = (
   cb: (deadline: IdleDeadline | { didTimeout: boolean; timeRemaining: () => number }) => void,
   timeout = 200,
@@ -100,12 +95,7 @@ export const onIdle = (
 
 export type Throttled<A extends unknown[]> = ((...args: A) => void) & { cancel(): void };
 
-/**
- * Syncs high-frequency callbacks with monitor paint refresh cycles using requestAnimationFrame.
- * @template A Inferred argument properties array profile mapping.
- * @param cb Method target function payload to restrict.
- * @returns Optimized wrapper setup paired with manual cancel controls.
- */
+/** Syncs high-frequency callbacks with monitor paint refresh cycles using requestAnimationFrame. */
 export const rafThrottle = <A extends unknown[]>(cb: (...args: A) => void): Throttled<A> => {
   let id: number | null = null;
   let lastArgs: A | null = null;
@@ -135,9 +125,6 @@ export type Debounced<A extends unknown[]> = ((...args: A) => void) & { cancel()
 
 /**
  * Delays functional execution loops until a specific cool-down window has elapsed.
- * @template A Parameter argument checklist signatures sequence tracking map.
- * @param cb Processing callback logic block function.
- * @param delay Timeout window boundary tracker in milliseconds.
  * @returns Clean interface wrapper complete with manual reset triggers.
  */
 export const debounce = <A extends unknown[]>(cb: (...args: A) => void, delay = 150): Debounced<A> => {
@@ -158,16 +145,7 @@ export const debounce = <A extends unknown[]>(cb: (...args: A) => void, delay = 
 
 export type Unsubscribe = () => void;
 
-/**
- * Binds type-safe element listeners and returns an automatic subscription cleanup handle.
- * @template T Inferred element context node.
- * @template E Evaluated dynamic structural event schema.
- * @param target Target node context element interface row.
- * @param type Operational browser transaction trigger category.
- * @param handler Structural execution logic loop to process.
- * @param options Priority parameter configuration properties.
- * @returns Automated tracking destruction unsubscribe callback function.
- */
+/** Binds type-safe element listeners and returns an automatic subscription cleanup handle. */
 export const listen = <
   T extends EventTarget,
   E extends Event = T extends Window
@@ -195,9 +173,5 @@ const MAP: Record<string, string> = {
   '"': "&quot;",
 };
 
-/**
- * Encodes potentially hostile string patterns to shield layouts from XSS vectors.
- * @param v Raw untyped alphanumeric data variable parameter inputs.
- * @returns Escaped text safe to bind into templates.
- */
+/** Encodes potentially hostile string patterns to shield layouts from XSS vectors. */
 export const escapeHtml = (v: unknown): string => (v == null ? "" : String(v).replace(/[&<>'"]/g, (c) => MAP[c]));

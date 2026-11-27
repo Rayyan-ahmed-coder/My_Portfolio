@@ -95,4 +95,65 @@ describe("📡 DECOUPLED DATA-DRIVEN COMMAND CENTER INTERACTION MATRIX", () => {
 
     expect(screen.queryByText("Command Center Core")).toBeNull();
   });
+
+  it("supports Home and End to move the active command selection", () => {
+    render(<CommandPanel />);
+    act(() => {
+      window.dispatchEvent(new CustomEvent("core-engine:toggle-palette"));
+    });
+
+    const options = screen.getAllByRole("option");
+    act(() => {
+      fireEvent.keyDown(window, { key: "End" });
+    });
+    expect(options[options.length - 1].getAttribute("aria-selected")).toBe("true");
+
+    act(() => {
+      fireEvent.keyDown(window, { key: "Home" });
+    });
+    expect(options[0].getAttribute("aria-selected")).toBe("true");
+  });
+
+  it("runs registered single-key shortcuts when the search field is not focused", () => {
+    const showAllProjects = document.createElement("button");
+    showAllProjects.dataset.filter = "all";
+    const clickSpy = vi.fn();
+    showAllProjects.addEventListener("click", clickSpy);
+    document.body.appendChild(showAllProjects);
+
+    render(<CommandPanel />);
+    act(() => {
+      window.dispatchEvent(new CustomEvent("core-engine:toggle-palette"));
+    });
+
+    (screen.getByPlaceholderText(/Search commands, tools, structural variables.../i) as HTMLInputElement).blur();
+    act(() => {
+      fireEvent.keyDown(window, { key: "f", code: "KeyF" });
+    });
+
+    expect(clickSpy).toHaveBeenCalledOnce();
+    expect(screen.queryByText("Command Center Core")).toBeNull();
+    showAllProjects.remove();
+  });
+
+  it("runs registered modifier shortcuts while the search field is focused", () => {
+    const themeToggle = document.createElement("button");
+    themeToggle.id = "theme-toggle";
+    const clickSpy = vi.fn();
+    themeToggle.addEventListener("click", clickSpy);
+    document.body.appendChild(themeToggle);
+
+    render(<CommandPanel />);
+    act(() => {
+      window.dispatchEvent(new CustomEvent("core-engine:toggle-palette"));
+    });
+
+    act(() => {
+      fireEvent.keyDown(window, { key: "T", code: "KeyT", altKey: true, shiftKey: true });
+    });
+
+    expect(clickSpy).toHaveBeenCalledOnce();
+    expect(screen.queryByText("Command Center Core")).toBeNull();
+    themeToggle.remove();
+  });
 });

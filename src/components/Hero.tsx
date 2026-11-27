@@ -1,12 +1,14 @@
 import React from "react";
+import { Infinity as InfinityIcon } from "lucide-react";
 import AvailabilityCard from "./AvailabilityCard";
 import projectsData from "../data/projects.json";
 import technologiesData from "../data/technologies.json";
+import type { StatProps } from "../core/types";
 
 const STATS = [
   { value: String(projectsData.length).padStart(2, "0"), label: "Projects" },
   { value: String(technologiesData.length).padStart(2, "0"), label: "Technologies" },
-  { value: "∞", label: "Curiosity" },
+  { value: InfinityIcon, label: "Curiosity" },
 ] as const;
 
 export default function HeroSection(): React.JSX.Element {
@@ -25,23 +27,23 @@ export default function HeroSection(): React.JSX.Element {
             I build <span className="accent-text hero-accent-text">digital experiences</span> that feel effortless.
           </h1>
           <p className="hero-description">
-            I'm Rayyan Ahmed. I turn ideas into responsive, accessible interfaces with React, TypeScript and thoughtful
-            interaction design.
+            I{`\u2019`}m Rayyan Ahmed. I turn ideas into responsive, accessible interfaces with React, TypeScript and
+            thoughtful interaction design.
           </p>
 
           <div className="hero-actions">
-            <a className="button button-primary" href="#work">
+            <a className="button button-primary" href="#work" title="View my work">
               View my work <span aria-hidden="true">→</span>
             </a>
-            <a className="button button-secondary" href="#contact">
-              Let's talk
+            <a className="button button-secondary" href="#contact" title="Have anything in mind. Have a chat">
+              Let{`\u2019`}s talk
             </a>
           </div>
 
           <div className="hero-stats">
-            {STATS.map(({ value, label }) => (
+            {STATS.map(({ value: Icon, label }: StatProps) => (
               <div className="stat" key={label}>
-                <strong>{value}</strong>
+                <strong>{typeof Icon === "string" ? Icon : <Icon size={40} />}</strong>
                 <span>{label}</span>
               </div>
             ))}
@@ -66,7 +68,7 @@ export default function HeroSection(): React.JSX.Element {
         </div>
       </div>
 
-      <a className="scroll-indicator" href="#work" aria-label="Scroll to projects">
+      <a className="scroll-indicator" href="#work" title="Scroll to projects" aria-label="Scroll to projects">
         <span>Scroll</span>
         <span className="scroll-line" aria-hidden="true" />
       </a>

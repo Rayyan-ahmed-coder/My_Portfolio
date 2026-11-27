@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { Search, Terminal, X, Zap, BarChart3, Activity } from "lucide-react";
-import { prefersReducedMotion } from "../core/utilities";
+import { isMacPlatform, prefersReducedMotion } from "../core/utilities";
 import rawCommands from "../data/commands.json";
 
 interface CommandItem {
@@ -19,10 +19,12 @@ export function CommandPanel(): React.JSX.Element {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const isMouseMovingRef = useRef<boolean>(false);
+  const selectedIndexRef = useRef<number>(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
   const onClose = () => setIsOpen(false);
+  const isMac = isMacPlatform();
 
   // 📡 Single Event Interceptor Handshake
   useEffect(() => {
@@ -97,38 +99,76 @@ export function CommandPanel(): React.JSX.Element {
     }
 
     document.body.classList.add("body-locked");
+    selectedIndexRef.current = 0;
     setSelectedIndex(0);
 
     // Smooth input box activation focus ring
     const frameId = requestAnimationFrame(() => inputRef.current?.focus());
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      const inputIsFocused = document.activeElement === inputRef.current;
+
       if (e.key === "Escape") {
         onClose();
       } else if (e.key === "ArrowDown") {
         e.preventDefault();
-        setSelectedIndex((p) => {
-          const nextIdx = Math.min(p + 1, filteredCommands.length - 1);
-          const nextEl = listRef.current?.querySelector(`[data-index="${nextIdx}"]`);
-          nextEl?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-          return nextIdx;
+        const nextIdx = filteredCommands.length
+          ? Math.min(selectedIndexRef.current + 1, filteredCommands.length - 1)
+          : 0;
+        selectedIndexRef.current = nextIdx;
+        setSelectedIndex(nextIdx);
+        listRef.current?.querySelector(`[data-index="${nextIdx}"]`)?.scrollIntoView({
+          block: "nearest",
+          behavior: "smooth",
         });
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        setSelectedIndex((p) => {
-          const nextIdx = Math.max(p - 1, 0);
-          const nextEl = listRef.current?.querySelector(`[data-index="${nextIdx}"]`);
-          nextEl?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-          return nextIdx;
+        const nextIdx = Math.max(selectedIndexRef.current - 1, 0);
+        selectedIndexRef.current = nextIdx;
+        setSelectedIndex(nextIdx);
+        listRef.current?.querySelector(`[data-index="${nextIdx}"]`)?.scrollIntoView({
+          block: "nearest",
+          behavior: "smooth",
         });
-      } else if (e.key === "Enter" && filteredCommands[selectedIndex]) {
+      } else if ((e.key === "Home" || e.key === "End") && filteredCommands.length > 0) {
         e.preventDefault();
-        runAction(filteredCommands[selectedIndex]);
-      } else if (/^[1-9]$/.test(e.key) && document.activeElement === inputRef.current) {
-        const idx = Number(e.key) - 1;
-        if (filteredCommands[idx]) {
+        const nextIdx = e.key === "Home" ? 0 : filteredCommands.length - 1;
+        selectedIndexRef.current = nextIdx;
+        setSelectedIndex(nextIdx);
+        listRef.current?.querySelector(`[data-index="${nextIdx}"]`)?.scrollIntoView({
+          block: "nearest",
+          behavior: "smooth",
+        });
+      } else if (e.key === "Enter" && filteredCommands[selectedIndexRef.current]) {
+        e.preventDefault();
+        runAction(filteredCommands[selectedIndexRef.current]);
+      } else {
+        const matchedCommand = rawCommands.find((command) => {
+          if (!command.shortcut) return false;
+
+          const parts = command.shortcut.split("+");
+          if (parts.length === 1) {
+            const key = parts[0].toLowerCase();
+            const hasModifier = e.altKey || e.ctrlKey || e.metaKey || e.shiftKey;
+            return e.key.toLowerCase() === key && !hasModifier && (!inputIsFocused || /^[0-9]$/.test(key));
+          }
+
+          const shortcutKey = parts[parts.length - 1];
+          return (
+            parts.length === 3 &&
+            parts[0] === "Alt" &&
+            parts[1] === "Shift" &&
+            e.altKey &&
+            e.shiftKey &&
+            !e.ctrlKey &&
+            !e.metaKey &&
+            (e.code === `Key${shortcutKey.toUpperCase()}` || e.key.toLowerCase() === shortcutKey.toLowerCase())
+          );
+        });
+
+        if (matchedCommand) {
           e.preventDefault();
-          runAction(filteredCommands[idx]);
+          void runAction(matchedCommand);
         }
       }
     };
@@ -138,7 +178,7 @@ export function CommandPanel(): React.JSX.Element {
       cancelAnimationFrame(frameId);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, filteredCommands, selectedIndex, runAction]);
+  }, [isOpen, filteredCommands, runAction]);
 
   // Tracks cursor motion states cleanly
   useEffect(() => {
@@ -178,6 +218,7 @@ export function CommandPanel(): React.JSX.Element {
             value={searchQuery}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
               setSearchQuery(e.target.value);
+              selectedIndexRef.current = 0;
               setSelectedIndex(0);
             }}
             placeholder="Search commands, tools, structural variables..."
@@ -220,6 +261,7 @@ export function CommandPanel(): React.JSX.Element {
                   onClick={() => runAction(command)}
                   onMouseOver={() => {
                     if (isMouseMovingRef.current) {
+                      selectedIndexRef.current = idx;
                       setSelectedIndex(idx);
                     }
                   }}
@@ -228,7 +270,11 @@ export function CommandPanel(): React.JSX.Element {
                     <strong>{command.title}</strong>
                     <span>{command.subtitle}</span>
                   </div>
-                  {command.shortcut && <kbd className="cmd-shortcut">{command.shortcut}</kbd>}
+                  {command.shortcut && (
+                    <kbd className="cmd-shortcut">
+                      {isMac ? command.shortcut.replace(/\bAlt\b/g, "Option") : command.shortcut}
+                    </kbd>
+                  )}
                 </button>
               );
             })
@@ -240,7 +286,8 @@ export function CommandPanel(): React.JSX.Element {
           <span>Core Matrix: {telemetry.anchors} structural segments stabilized. JSON registry connected.</span>
         </div>
         <p className="command-panel-footer">
-          Navigate: <kbd>↑</kbd> <kbd>↓</kbd> | Run: <kbd>Enter</kbd> | Toggle: <kbd>Ctrl + K</kbd>
+          Navigate: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Home</kbd> <kbd>End</kbd> | Run: <kbd>Enter</kbd> | Close:{" "}
+          <kbd>Esc</kbd> | Toggle: <kbd>{isMac ? "⌘" : "Ctrl"}</kbd> + <kbd>K</kbd>
         </p>
       </div>
     </div>

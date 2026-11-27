@@ -1,7 +1,7 @@
 /**
  * @file observer.ts
  * @description Viewport reveal observer for declarative layouts.
- * @version 1.0.5
+ * @version 1.0.6
  */
 
 import { $$ } from "./utilities.js";
@@ -21,7 +21,7 @@ export default class ObserverManager implements Disposable {
   #destroyed = false;
 
   static readonly defaultConfig: IntersectionObserverInit = {
-    threshold: 0,
+    threshold: 0.35,
     rootMargin: "0px 0px 160px 0px",
   };
 

@@ -107,6 +107,7 @@ export default class Portfolio implements Disposable {
       listen(document, "keydown", (event) => {
         const keyboardEvent = event as KeyboardEvent;
         if (!(keyboardEvent.ctrlKey || keyboardEvent.metaKey)) return;
+        if (keyboardEvent.altKey || keyboardEvent.shiftKey) return;
         if (keyboardEvent.key.toLowerCase() !== "k") return;
 
         keyboardEvent.preventDefault();

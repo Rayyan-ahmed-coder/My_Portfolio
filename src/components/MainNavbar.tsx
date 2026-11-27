@@ -1,4 +1,6 @@
 import React from "react";
+import { THEME_ICONS } from "../modules/theme";
+import { isMacPlatform } from "../core/utilities";
 
 export default function MainNavbar(): React.JSX.Element {
   const navItems = [
@@ -23,7 +25,7 @@ export default function MainNavbar(): React.JSX.Element {
       <div className="nav-wrapper" id="navigation-menu" data-nav-container>
         <ul className="nav-list">
           {navItems.map((item, index) => (
-            <li key={item.id}>
+            <li key={item.id} title={`Go to ${item.label} section`}>
               <a className={`nav-link ${index === 0 ? "active" : ""}`} href={`#${item.id}`} data-section={item.id}>
                 {item.label}
               </a>
@@ -34,23 +36,26 @@ export default function MainNavbar(): React.JSX.Element {
 
       <div className="nav-actions">
         <button
+          type="button"
           className="theme-toggle"
           id="theme-toggle"
-          type="button"
+          title="Toggle theme"
           aria-label="Toggle color theme"
           aria-pressed="false"
         >
           <span className="theme-icon" aria-hidden="true">
-            ◐
+            {document.documentElement.dataset.theme === "dark" ? THEME_ICONS.dark : THEME_ICONS.light}
           </span>
         </button>
 
         <button
+          type="button"
           className="command-palette-toggle"
           id="command-toggle"
-          type="button"
-          aria-label="Open command palette"
+          title={`Open command palette (${isMacPlatform() ? "⌘+K" : "Ctrl+K"})`}
+          aria-label="Open command palette (Command+K on Mac, Control+K on Windows/Linux)"
           aria-haspopup="dialog"
+          aria-keyshortcuts="Meta+k Control+k"
         >
           <span className="command-icon" aria-hidden="true">
             ⌘

@@ -52,8 +52,8 @@ describe("App Architecture & Layout", () => {
     expect((html.match(/id="availability-card"/g) ?? []).length).toBe(1);
 
     // Check that button attributes are rendered correctly in the core shell
-    expect(html).toContain("View my work");
-    expect(html).toContain("Let&#x27;s talk");
+    expect(html).toContain("Things I\u2019ve built.");
+    expect(html).toContain("Let\u2019s talk");
   });
 
   it("keeps initialization idempotent so modules are not recreated on a second boot", () => {
@@ -79,10 +79,26 @@ describe("App Architecture & Layout", () => {
     toggle?.click();
     expect(dispatchSpy).toHaveBeenCalled();
 
-    // Fire hardware combination routines (Ctrl + K) to sweep up event handlers
-    const ctrlKEvent = new KeyboardEvent("keydown", { ctrlKey: true, key: "k" });
+    // Both Windows/Linux (Ctrl+K) and Mac (Command+K) should open the palette.
+    const ctrlKEvent = new KeyboardEvent("keydown", { ctrlKey: true, key: "k", cancelable: true });
     document.dispatchEvent(ctrlKEvent);
+    expect(ctrlKEvent.defaultPrevented).toBe(true);
     expect(dispatchSpy).toHaveBeenCalledTimes(2);
+
+    const metaKEvent = new KeyboardEvent("keydown", { metaKey: true, key: "k", cancelable: true });
+    document.dispatchEvent(metaKEvent);
+    expect(metaKEvent.defaultPrevented).toBe(true);
+    expect(dispatchSpy).toHaveBeenCalledTimes(3);
+
+    const shiftedCtrlKEvent = new KeyboardEvent("keydown", {
+      ctrlKey: true,
+      shiftKey: true,
+      key: "K",
+      cancelable: true,
+    });
+    document.dispatchEvent(shiftedCtrlKEvent);
+    expect(shiftedCtrlKEvent.defaultPrevented).toBe(false);
+    expect(dispatchSpy).toHaveBeenCalledTimes(3);
 
     // Clean up completely to log coverage data across teardown subroutines
     portfolio.destroy();

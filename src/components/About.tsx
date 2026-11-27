@@ -64,7 +64,7 @@ export default function AboutSection(): React.JSX.Element {
               </article>
             </div>
 
-            <a className="about-cta" href="#contact">
+            <a className="about-cta" href="#contact" title="Go to contact form to discuss your idea">
               <span>
                 <strong>Have something in mind?</strong>
                 <small>Let{`\u2019`}s make it real.</small>

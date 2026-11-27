@@ -7,7 +7,7 @@ export const CONFIG = Object.freeze({
   PUBLIC_EMAIL: "rayyan.workhost@gmail.com",
   SCROLL_TICK_RATE: 16,
   ACTIVE_SECTION_OFFSET: 140,
-  SCROLL_TOP_THRESHOLD: 520,
+  SCROLL_TOP_THRESHOLD: 510,
 });
 
 export type Config = typeof CONFIG;

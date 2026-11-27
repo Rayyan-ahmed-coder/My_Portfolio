@@ -1,6 +1,3 @@
-// @vitest-environment jsdom
-// @vitest-pool threads:false
-
 import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
 import { render, screen, fireEvent, act, cleanup } from "@testing-library/react";
 import AvailabilityCard from "./AvailabilityCard";

@@ -1,6 +1,3 @@
-// @vitest-environment jsdom
-// @vitest-pool threads:false
-
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, fireEvent, act, cleanup } from "@testing-library/react";
 import Contact from "./Contact.tsx";
@@ -43,13 +40,13 @@ describe("Components — Contact Form", () => {
   });
 
   it("should process submissions successfully when inputs are valid", async () => {
-    // Mock fetch (and any env vars your Contact form uses) so CI doesn't make a real network call
     vi.stubGlobal(
       "fetch",
       vi.fn(() =>
         Promise.resolve({
           ok: true,
-          json: () => Promise.resolve({ ok: true }),
+          status: 200,
+          json: () => Promise.resolve({ success: true }),
         }),
       ),
     );
@@ -65,19 +62,17 @@ describe("Components — Contact Form", () => {
     fireEvent.change(emailInput, { target: { value: "rayyan@example.com" } });
     fireEvent.change(messageInput, { target: { value: "Let's build an elite high-performance app bro!" } });
 
-    expect(nameInput.checkValidity()).toBe(true);
-    expect(emailInput.checkValidity()).toBe(true);
-    expect(messageInput.checkValidity()).toBe(true);
-
-    // Wrap the submit click in async act() so any async submit handler settles cleanly
     await act(async () => {
       fireEvent.click(submitButton);
     });
+
+    const statusMessage = screen.getByText("Thanks. Your message is on its way.");
+    expect(statusMessage.getAttribute("role")).toBe("status");
   });
 
   // 👇 TEST 4: Your Custom Clipboard Action Engine!
   it("should copy the email to the clipboard and change button text on click", async () => {
-    // 1. Arrange: Mock out the clipboard AND the secure context flag to align with your code guards
+    // Arrange: Mock out the clipboard AND the secure context flag to align with your code guards
     const mockWriteText = vi.fn(() => Promise.resolve());
     vi.useFakeTimers(); // Intercepts setTimeout so we can fast-forward time instantly!
 

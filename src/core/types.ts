@@ -1,14 +1,7 @@
-/**
- * @file types.ts
- * @description Standard common domain type models and system layout specifications.
- * @version 1.0.4
- * @author Rayyan Ahmed
- */
-
+import type { LucideIcon } from "lucide-react";
 export type ThemeName = "light" | "dark";
 export type ScrollDirection = "up" | "down";
 
-/** Validated schema template for portfolio application project entries. */
 export interface Project {
   main: boolean;
   number: number;
@@ -23,9 +16,13 @@ export interface Project {
   preFetch: boolean;
 }
 
+export type StatProps = {
+  value: string | LucideIcon;
+  label: string;
+};
+
 export type CommandCategory = "Navigation" | "Actions" | "Filters" | "Social" | "Accessibility" | "Tools" | "Other";
 
-/** Command signature parameters for the control center registry matrix. */
 export interface Command {
   readonly title: string;
   readonly subtitle: string;
@@ -55,7 +52,6 @@ export type AnalyticsKey =
 
 export type AnalyticsData = Record<AnalyticsKey, AnalyticsStat>;
 
-/** Standard interface contract for lifecycle memory teardown hooks. */
 export interface Disposable {
   destroy(): void;
 }

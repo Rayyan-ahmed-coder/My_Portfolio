@@ -1,106 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="light">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no"/>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-  <meta name="google-site-verification" content="uaC308vOfofuKC4vV2s9BdQKemnxSCAGX-dqij1dgbw" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-site-verification" content="uaC308vOfofuKC4vV2s9BdQKemnxSCAGX-dqij1dgbw" />
 
-  <!-- Content Security Policy: Patched script-src for dynamic minifier blobs -->
-  <meta http-equiv="Content-Security-Policy" content="
-      default-src 'self'; 
-      script-src 'self' 'unsafe-inline' 'unsafe-eval'; 
-      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; 
-      font-src 'self' data: https: https://fonts.gstatic.com; 
-      img-src 'self' data: blob: https://*.unsplash.com https://*.github.io https://*.githubusercontent.com;
-      connect-src 'self' https://api.web3forms.com http://localhost:* https://localhost:* ws://localhost:* wss://localhost:* http://127.0.0.1:* ws://127.0.0.1:* https://*.github.io;
-  "/>
-  
-  <title>Rayyan Ahmed | Frontend Developer &amp; Web Portfolio</title>
-  <meta name="description" content="Rayyan Ahmed is a frontend developer building responsive web apps and interactive browser games with React, TypeScript, and JavaScript."/>
-  <meta name="author" content="Rayyan Ahmed"/>
-  <meta name="robots" content="index, follow"/>
-  <link rel="canonical" href="https://rayyan-ahmed-coder.github.io/My_Portfolio/"/>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Person",
-          "@id": "https://rayyan-ahmed-coder.github.io/My_Portfolio/#person",
-          "name": "Rayyan Ahmed",
-          "jobTitle": "Frontend Developer",
-          "url": "https://rayyan-ahmed-coder.github.io/My_Portfolio/",
-          "sameAs": ["https://github.com/Rayyan-ahmed-coder"],
-          "knowsAbout": [
-            "Frontend development",
-            "React",
-            "TypeScript",
-            "JavaScript",
-            "Responsive web design",
-            "Web accessibility"
-          ]
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://rayyan-ahmed-coder.github.io/My_Portfolio/#website",
-          "url": "https://rayyan-ahmed-coder.github.io/My_Portfolio/",
-          "name": "Rayyan Ahmed | Frontend Developer",
-          "description": "Rayyan Ahmed is a frontend developer building responsive web apps and interactive browser games with React, TypeScript, and JavaScript.",
-          "inLanguage": "en",
-          "publisher": { "@id": "https://rayyan-ahmed-coder.github.io/My_Portfolio/#person" }
+    <!-- Security & Privacy -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com;
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+        font-src 'self' data: https://fonts.gstatic.com;
+        img-src 'self' data: blob: https://*.unsplash.com https://*.github.io https://*.githubusercontent.com;
+        connect-src 'self' https://api.web3forms.com https://*.github.io https://cloudflareinsights.com;
+        object-src 'none';
+        base-uri 'self';
+      "
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- Primary Meta & SEO -->
+    <title>Rayyan Ahmed | Frontend Developer &amp; Web Portfolio</title>
+    <meta
+      name="description"
+      content="Rayyan Ahmed is a frontend developer building responsive web apps and interactive browser games with React, TypeScript, and JavaScript."
+    />
+    <meta name="author" content="Rayyan Ahmed" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://rayyan-ahmed-coder.github.io/My_Portfolio/" />
+
+    <!-- Performance: Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Theme & Browser UI -->
+    <meta name="theme-color" content="#ef476f" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#07080f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Flash-Free Theme Initialization -->
+    <script>
+      (function () {
+        const key = "__portfolio_theme__";
+        try {
+          const saved = localStorage.getItem(key);
+          const theme =
+            saved === "dark" || saved === "light"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
         }
-      ]
-    }
-  </script>
+      })();
+    </script>
 
-  <!-- THEME & BROWSER INTEGRATION -->
-  <meta name="theme-color" content="#ef476f" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#07080f" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
-  
-  <script>
-    (function() {
-      const key = '__portfolio_theme__';
-      try {
-        const saved = localStorage.getItem(key);
-        const theme = (saved === 'dark' || saved === 'light') ? saved : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.style.colorScheme = theme;
-      } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'light');
+    <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+    <!-- Open Graph (Facebook / LinkedIn / Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Rayyan Ahmed Portfolio" />
+    <meta property="og:url" content="https://rayyan-ahmed-coder.github.io/My_Portfolio/" />
+    <meta property="og:title" content="Rayyan Ahmed | Frontend Developer &amp; Web Portfolio" />
+    <meta
+      property="og:description"
+      content="Rayyan Ahmed is a frontend developer building responsive web apps and interactive browser games with React, TypeScript, and JavaScript."
+    />
+    <meta property="og:image" content="https://rayyan-ahmed-coder.github.io/My_Portfolio/assets/images/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rayyan Ahmed's frontend developer portfolio" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rayyan Ahmed | Frontend Developer &amp; Web Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Rayyan Ahmed is a frontend developer building responsive web apps and interactive browser games with React, TypeScript, and JavaScript."
+    />
+    <meta name="twitter:image" content="https://rayyan-ahmed-coder.github.io/My_Portfolio/assets/images/og-image.png" />
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://rayyan-ahmed-coder.github.io/My_Portfolio/#person",
+            "name": "Rayyan Ahmed",
+            "jobTitle": "Frontend Developer",
+            "url": "https://rayyan-ahmed-coder.github.io/My_Portfolio/",
+            "sameAs": ["https://github.com/Rayyan-ahmed-coder"],
+            "knowsAbout": [
+              "Frontend development",
+              "React",
+              "TypeScript",
+              "JavaScript",
+              "Responsive web design",
+              "Web accessibility"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://rayyan-ahmed-coder.github.io/My_Portfolio/#website",
+            "url": "https://rayyan-ahmed-coder.github.io/My_Portfolio/",
+            "name": "Rayyan Ahmed | Frontend Developer",
+            "description": "Rayyan Ahmed is a frontend developer building responsive web apps and interactive browser games with React, TypeScript, and JavaScript.",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://rayyan-ahmed-coder.github.io/My_Portfolio/#person" }
+          }
+        ]
       }
-    })();
-  </script>
-
-  <!-- CORE PRODUCTION ASSET TARGETS -->
-
-  <!-- FAVICONS & PWA MANIFEST ROUTING -->
-  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" fetchpriority="high">
-  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.svg">
-
-  <!-- OPEN GRAPH (FACEBOOK / LINKEDIN) METADATA -->
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:url" content="https://rayyan-ahmed-coder.github.io/My_Portfolio/">
-  <meta property="og:title" content="Rayyan Ahmed | Frontend Developer &amp; Web Portfolio">
-  <meta property="og:description" content="Rayyan Ahmed is a frontend developer building responsive web apps and interactive browser games with React, TypeScript, and JavaScript.">
-  <meta property="og:image" content="https://rayyan-ahmed-coder.github.io/My_Portfolio/assets/images/og-image.svg">
-  <meta property="og:image:alt" content="Rayyan Ahmed's frontend developer portfolio">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:site_name" content="Rayyan Ahmed Portfolio">
-
-  <!-- TWITTER CARDS METADATA -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Rayyan Ahmed | Frontend Developer &amp; Web Portfolio">
-  <meta name="twitter:description" content="Rayyan Ahmed is a frontend developer building responsive web apps and interactive browser games with React, TypeScript, and JavaScript.">
-  <meta name="twitter:image" content="https://rayyan-ahmed-coder.github.io/My_Portfolio/assets/images/og-image.svg">
-  <script type="module" crossorigin src="/My_Portfolio/assets/main-K1kfz5FW.js"></script>
-  <link rel="modulepreload" crossorigin href="/My_Portfolio/assets/vendor-react-Cjc8pSmH.js">
-  <link rel="stylesheet" crossorigin href="/My_Portfolio/assets/main-BGZpTVmB.css">
-<link rel="manifest" href="/My_Portfolio/manifest.webmanifest"><script id="vite-plugin-pwa:inline-sw">if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/My_Portfolio/sw.js', { scope: '/My_Portfolio/' })})}</script></head>
-<body>
-  <div id="root"></div>
-</body>
+    </script>
+    <script type="module" crossorigin src="/My_Portfolio/assets/main-BADYjuas.js"></script>
+    <link rel="modulepreload" crossorigin href="/My_Portfolio/assets/vendor-react-Cjc8pSmH.js">
+    <link rel="stylesheet" crossorigin href="/My_Portfolio/assets/main-rulwf1vV.css">
+  <link rel="manifest" href="/My_Portfolio/manifest.webmanifest"><script id="vite-plugin-pwa:inline-sw">if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/My_Portfolio/sw.js', { scope: '/My_Portfolio/' })})}</script></head>
+  <body>
+    <noscript>
+      <div style="padding: 2rem; text-align: center; font-family: system-ui, sans-serif">
+        <h1>Rayyan Ahmed — Frontend Developer</h1>
+        <p>
+          Please enable JavaScript to view this interactive portfolio, or visit my
+          <a href="https://github.com/Rayyan-ahmed-coder">GitHub profile</a>.
+        </p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "916e301e28674c22940f3947a09c62b9"}'
+    ></script>
+  </body>
 </html>

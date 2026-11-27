@@ -1,6 +1,3 @@
-// @vitest-environment jsdom
-// @vitest-pool threads:false
-
 import { describe, it, expect, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent, act } from "@testing-library/react";
 import BuildApproach from "./BuildApproach";

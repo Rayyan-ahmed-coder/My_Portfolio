@@ -60,7 +60,7 @@ describe("ObserverManager", () => {
     const observer = MockIntersectionObserver.instances[0];
 
     expect(observer.rootMargin).toBe("0px 0px 160px 0px");
-    expect(observer.thresholds).toEqual([0]);
+    expect(observer.thresholds).toEqual([0.35]);
     expect(observer.observed.has(element)).toBe(true);
 
     observer.intersect(element, false);

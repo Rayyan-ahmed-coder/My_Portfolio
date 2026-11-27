@@ -33,7 +33,7 @@ const defer = (task: () => void): void => {
 defer(initEnhancements);
 // console.log((() => {
 //   const d = new Date();
-//   const pad = (n) => String(Math.floor(Math.abs(n))).padStart(2, '0');
+//   const pad = (n: number) => String(Math.floor(Math.abs(n))).padStart(2, '0');
 //   const off = -d.getTimezoneOffset();
 //   const sign = off >= 0 ? '+' : '-';
 //   const local = new Date(d.getTime() + off * 60000);

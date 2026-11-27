@@ -14,6 +14,7 @@ import ContactSection from "./components/Contact";
 import SiteFooter from "./components/Footer";
 import { CommandPanel } from "./components/CommandPanel";
 import "./css/style.css";
+import ScrollTopButton from "./components/ScrollTopButton";
 
 export default function App(): React.JSX.Element {
   if (typeof window === "undefined" || typeof document === "undefined") {
@@ -25,9 +26,11 @@ export default function App(): React.JSX.Element {
     <>
       <UpdateNotification />
       <ScrollProgressIndicator />
-      <a className="skip-link" href="#main-content">
-        Skip to content
-      </a>
+      <aside aria-label="Skip to main content utility">
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+      </aside>
       <header className="site-header" id="site-header">
         <MainNavbar />
       </header>
@@ -44,9 +47,9 @@ export default function App(): React.JSX.Element {
       </main>
       <SiteFooter />
       <CommandPanel />
-      <button className="scroll-top" id="scroll-top" type="button" aria-label="Scroll to top">
-        ↑
-      </button>
+      <aside aria-label="Scroll to top utility">
+        <ScrollTopButton />
+      </aside>
     </>
   );
 }

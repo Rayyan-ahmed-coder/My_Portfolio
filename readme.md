@@ -24,7 +24,7 @@ An isolated, production-grade interface engineered to demonstrate low-latency as
 
 | 📈 PERFORMANCE & BROWSING METRICS | ⚙️ ENGINE, COMPILER & INFRASTRUCTURE |
 | :--- | :--- |
-| **First Contentful Paint (FCP):** `&lt; 1.15s` | **Type Boundary System:** Strict TypeScript Static Verification |
+| **First Contentful Paint (FCP):** `> 1.15s` | **Type Boundary System:** Strict TypeScript Static Verification |
 | **Time to Interactive (TTI):** `0.00s (Service Worker Primed)` | **Styles Compilation:** Rust-backed LightningCSS Pipeline |
 | **Payload Scale Reduction:** `-89.4% via Brotli Binary Crushing` | **Caching Engine:** Google Workbox InjectManifest Manifest Tree |
 | **Core Web Vitals Engine Score:** `100 / 100 / 100 / 100` | **Continuous Deployment Node:** GitHub Actions Ubuntu Runner |

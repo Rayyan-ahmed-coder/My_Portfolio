@@ -1,7 +1,18 @@
 import { CONFIG } from "../core/config";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Check, Copy, GitBranch, Mail, Send } from "lucide-react";
+import {
+  CircleUser,
+  AtSign,
+  MessageSquareText,
+  ArrowDownRight,
+  ArrowUpRight,
+  Check,
+  Copy,
+  GitBranch,
+  Mail,
+  Send,
+} from "lucide-react";
 
 type FormStatus = "idle" | "submitting" | "success" | "email" | "error";
 type CopyStatus = "idle" | "copied" | "error";
@@ -164,7 +175,12 @@ export default function ContactSection(): React.JSX.Element {
                 <a
                   className="contact-email"
                   href={`mailto:${EMAIL_ADDRESS}`}
+                  title={`Email Rayyan at ${EMAIL_ADDRESS}`}
                   aria-label={`Email Rayyan at ${EMAIL_ADDRESS}`}
+                  onCopy={(e) => {
+                    e.preventDefault();
+                    e.clipboardData.setData("text/plain", EMAIL_ADDRESS);
+                  }}
                 >
                   {EMAIL_ADDRESS}
                 </a>
@@ -173,6 +189,7 @@ export default function ContactSection(): React.JSX.Element {
                 type="button"
                 className="copy-email-btn"
                 onClick={() => void handleCopyEmail()}
+                title={copyStatus === "copied" ? "Email copied" : "Copy email address"}
                 aria-label={copyStatus === "copied" ? "Email copied to clipboard" : "Copy email address to clipboard"}
               >
                 {copyStatus === "copied" ? (
@@ -193,18 +210,17 @@ export default function ContactSection(): React.JSX.Element {
 
             <div className="contact-response-note">
               <span className="contact-response-mark" aria-hidden="true">
-                ↳
+                {`\u21B3`}
               </span>
-              <span>
-                Tell me what you{`\u2019`}re making. I{`\u2019`}ll get back to you as soon as I can.
-              </span>
+              <span>Tell me what you have in mind. I{`\u2019`}ll get back to you as soon as I can.</span>
             </div>
 
             <nav className="contact-links" aria-label="Social profiles and channels">
               <a
-                href="https://github.com/Rayyan-ahmed-coder"
+                href="https://github.com/Rayyan-ahmed-coder/"
                 target="_blank"
                 rel="noopener noreferrer"
+                title="Go to my Github profile"
                 className="social-link"
               >
                 <GitBranch size={16} aria-hidden="true" />
@@ -228,7 +244,12 @@ export default function ContactSection(): React.JSX.Element {
 
             <div className="form-group-row">
               <div className="form-input-wrapper">
-                <label htmlFor="user-name">Name</label>
+                <label htmlFor="user-name">
+                  <span className="form-label-icon">
+                    <CircleUser size={20} />
+                  </span>
+                  Name
+                </label>
                 <input
                   type="text"
                   id="user-name"
@@ -241,7 +262,12 @@ export default function ContactSection(): React.JSX.Element {
                 />
               </div>
               <div className="form-input-wrapper">
-                <label htmlFor="user-email">Email</label>
+                <label htmlFor="user-email">
+                  <span className="form-label-icon">
+                    <AtSign size={20} />
+                  </span>
+                  Email
+                </label>
                 <input
                   type="email"
                   id="user-email"
@@ -257,7 +283,12 @@ export default function ContactSection(): React.JSX.Element {
 
             <div className="form-input-wrapper">
               <div className="textarea-label-row">
-                <label htmlFor="user-message">Message</label>
+                <label htmlFor="user-message">
+                  <span className="form-label-icon">
+                    <MessageSquareText size={20} />
+                  </span>
+                  Message
+                </label>
                 <span id="user-message-counter" className={`char-counter ${messageLength > 400 ? "limit-near" : ""}`}>
                   ({messageLength} / 500)
                 </span>
@@ -280,6 +311,7 @@ export default function ContactSection(): React.JSX.Element {
             <button
               type="submit"
               className={`submit-form-btn ${formStatus === "submitting" ? "loading-state" : ""}`}
+              title={formStatus === "submitting" ? "Submitting message" : "Submit message"}
               disabled={formStatus === "submitting"}
               aria-busy={formStatus === "submitting"}
             >

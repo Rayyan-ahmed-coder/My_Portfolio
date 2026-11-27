@@ -1,5 +1,6 @@
 # 🚀 1. AL & DYNAMICS 365 BUSINESS CENTRAL CONFIGURATIONS
 .vscode/
+!.vscode/extensions.json
 .alcache/
 .alpackages/
 .snapshots/

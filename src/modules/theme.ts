@@ -8,6 +8,10 @@ const FALLBACK_COLORS: Record<ThemeName, string> = {
   dark: "#0d0d0d",
   light: "#ef476f",
 };
+export const THEME_ICONS: Record<ThemeName, string> = {
+  dark: "🌙",
+  light: "☀",
+};
 const THEME_VARIABLES: Record<ThemeName, string> = {
   dark: "--color-black",
   light: "--color-primary",
@@ -19,12 +23,10 @@ const isThemeName = (value: unknown): value is ThemeName => value === "dark" || 
 export default class Theme implements Disposable {
   #root: HTMLElement = document.documentElement;
   #toggleButton: HTMLElement | null = $("#theme-toggle");
-  #iconEl: HTMLElement | null;
   #storageKey: string = CONFIG.STORAGE_THEME_KEY;
   #teardown: Unsubscribe[] = [];
 
   constructor() {
-    this.#iconEl = this.#toggleButton ? $(".theme-icon", this.#toggleButton) : null;
     this.#initialize();
     this.#setupEventListeners();
   }
@@ -81,8 +83,6 @@ export default class Theme implements Disposable {
       }
 
       this.#toggleButton?.setAttribute("aria-pressed", String(theme === "dark"));
-
-      if (this.#iconEl) this.#iconEl.textContent = theme === "dark" ? "🌙" : "☀";
 
       const metaThemeColor = $<HTMLMetaElement>('meta[name="theme-color"]');
       if (!metaThemeColor) return;

@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from "react";
-import { listen, rafThrottle } from "../core/utilities.js";
 
 export default function ScrollProgressIndicator(): React.JSX.Element {
   const indicatorRef = useRef<HTMLDivElement>(null);
@@ -7,38 +6,69 @@ export default function ScrollProgressIndicator(): React.JSX.Element {
   useEffect(() => {
     if (typeof window === "undefined" || typeof document === "undefined") return;
 
-    let documentHeight = 0;
-    let viewportHeight = 0;
-    let maxScrollRange = 0;
+    if (typeof CSS !== "undefined" && CSS.supports("animation-timeline: scroll()")) {
+      return;
+    }
 
-    const measureLayoutMetrics = (): void => {
-      viewportHeight = window.innerHeight;
-      documentHeight = document.documentElement.scrollHeight;
-      maxScrollRange = documentHeight - viewportHeight;
+    const indicator = indicatorRef.current;
+    if (!indicator) return;
+
+    let maxScroll = 0;
+    let rafId = 0;
+    let pendingTrailing = false;
+    let lastProgress = -1;
+
+    const update = (): void => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+
+      const rounded = Math.round(progress * 10000) / 10000;
+      if (rounded !== lastProgress) {
+        lastProgress = rounded;
+        indicator.style.setProperty("--scroll-progress", String(rounded));
+      }
     };
 
-    measureLayoutMetrics();
-
-    const calculateScrollProgress = (): void => {
-      const currentScrollTop = window.scrollY || document.documentElement.scrollTop;
-      const progress = maxScrollRange > 0 ? Math.min(1, Math.max(0, currentScrollTop / maxScrollRange)) : 0;
-      indicatorRef.current?.style.setProperty("--scroll-progress", String(progress));
+    const onFrame = (): void => {
+      rafId = 0;
+      if (pendingTrailing) {
+        pendingTrailing = false;
+        update();
+        rafId = requestAnimationFrame(onFrame);
+      }
     };
 
-    const throttledScroll = rafThrottle(calculateScrollProgress);
-    const debouncedResize = (): void => {
-      measureLayoutMetrics();
-      calculateScrollProgress();
+    // Leading-edge rAF throttle: updates immediately on first event,
+    // then caps subsequent updates to 1 per display frame
+    const scheduleUpdate = (): void => {
+      if (rafId === 0) {
+        update();
+        rafId = requestAnimationFrame(onFrame);
+      } else {
+        pendingTrailing = true;
+      }
     };
 
-    calculateScrollProgress();
-    const unbindScroll = listen(window, "scroll", throttledScroll);
-    const unbindResize = listen(window, "resize", debouncedResize);
+    const measure = (): void => {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      update();
+    };
+
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(measure);
+      resizeObserver.observe(document.documentElement);
+    }
+
+    measure();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", measure, { passive: true });
 
     return () => {
-      unbindScroll();
-      unbindResize();
-      throttledScroll.cancel();
+      resizeObserver?.disconnect();
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", measure);
+      if (rafId !== 0) cancelAnimationFrame(rafId);
     };
   }, []);
 

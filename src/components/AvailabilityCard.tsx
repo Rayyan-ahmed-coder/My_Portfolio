@@ -85,7 +85,13 @@ export default function AvailabilityCard(): React.JSX.Element {
           <Mail size={14} aria-hidden="true" /> Usually replies in 24h
         </span>
       </div>
-      <button className="availability-copy-button" type="button" onClick={copyEmail} aria-live="polite">
+      <button
+        className="availability-copy-button"
+        type="button"
+        onClick={copyEmail}
+        title={copied ? "Email copied ✓" : `Copy email (${EMAIL})`}
+        aria-live="polite"
+      >
         {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
         <span>{copied ? "Email copied" : "Copy my email"}</span>
       </button>
