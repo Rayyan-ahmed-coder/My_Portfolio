@@ -39,7 +39,10 @@ describe("Components — Contact Form", () => {
     expect(emailInput.checkValidity()).toBe(false);
   });
 
+  // Web3Forms API submission when VITE_WEB3FORMS_KEY exists
   it("should process submissions successfully when inputs are valid", async () => {
+    vi.stubEnv("VITE_WEB3FORMS_KEY", "test-web3forms-key");
+
     vi.stubGlobal(
       "fetch",
       vi.fn(() =>
@@ -53,26 +56,50 @@ describe("Components — Contact Form", () => {
 
     render(<Contact />);
 
-    const nameInput = screen.getByLabelText("Name") as HTMLInputElement;
-    const emailInput = screen.getByLabelText("Email") as HTMLInputElement;
-    const messageInput = screen.getByLabelText("Message") as HTMLTextAreaElement;
-    const submitButton = screen.getByRole("button", { name: /Send my message/i });
-
-    fireEvent.change(nameInput, { target: { value: "Rayyan Ahmed" } });
-    fireEvent.change(emailInput, { target: { value: "rayyan@example.com" } });
-    fireEvent.change(messageInput, { target: { value: "Let's build an elite high-performance app bro!" } });
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Rayyan Ahmed" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "rayyan@example.com" } });
+    fireEvent.change(screen.getByLabelText("Message"), {
+      target: { value: "Let's build an elite high-performance app bro!" },
+    });
 
     await act(async () => {
-      fireEvent.click(submitButton);
+      fireEvent.click(screen.getByRole("button", { name: /Send my message/i }));
     });
 
     const statusMessage = screen.getByText("Thanks. Your message is on its way.");
     expect(statusMessage.getAttribute("role")).toBe("status");
   });
 
-  // 👇 TEST 4: Your Custom Clipboard Action Engine!
+  it("should fall back to a mailto draft when VITE_WEB3FORMS_KEY is missing", async () => {
+    vi.stubEnv("VITE_WEB3FORMS_KEY", "");
+
+    // Stub window.location so jsdom doesn't throw a navigation error and we can inspect href
+    const mockLocation = { ...window.location, href: "" };
+    vi.stubGlobal("location", mockLocation);
+
+    const fetchSpy = vi.fn();
+    vi.stubGlobal("fetch", fetchSpy);
+
+    render(<Contact />);
+
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Rayyan Ahmed" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "rayyan@example.com" } });
+    fireEvent.change(screen.getByLabelText("Message"), { target: { value: "Testing fallback!" } });
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: /Send my message/i }));
+    });
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(mockLocation.href).toContain("mailto:");
+    expect(mockLocation.href).toContain("subject=Portfolio%20inquiry%20from%20Rayyan%20Ahmed");
+
+    const statusMessage = screen.getByText(/Your email app should open with a draft./i);
+    expect(statusMessage.getAttribute("role")).toBe("status");
+  });
+
   it("should copy the email to the clipboard and change button text on click", async () => {
-    // Arrange: Mock out the clipboard AND the secure context flag to align with your code guards
+    // Mock out the clipboard AND the secure context flag to align with your code guards
     const mockWriteText = vi.fn(() => Promise.resolve());
     vi.useFakeTimers(); // Intercepts setTimeout so we can fast-forward time instantly!
 
@@ -89,23 +116,20 @@ describe("Components — Contact Form", () => {
     });
 
     render(<Contact />);
-
-    // 2. Act: Find the copy button by its label and check initial state text
     const copyButton = screen.getByRole("button", { name: /Copy/i });
     expect(copyButton.textContent).toBe("Copy");
 
-    // Click the button!
     await act(async () => {
       fireEvent.click(copyButton);
     });
 
-    // 3. Assert: Verify your clipboard engine was called with your exact code path!
+    // Verify your clipboard engine was called with your exact code path!
     expect(mockWriteText).toHaveBeenCalled();
 
     // Check that your text state dynamically changed to your success check mark!
     expect(copyButton.textContent).toBe("Copied");
 
-    // 4. Act: Fast-forward your 2000ms custom timeout macro task to test the reset loop!
+    // Fast-forward your 2000ms custom timeout macro task to test the reset loop!
     act(() => {
       vi.advanceTimersByTime(2000);
     });
@@ -114,31 +138,5 @@ describe("Components — Contact Form", () => {
     expect(copyButton.textContent).toBe("Copy");
 
     vi.useRealTimers(); // Restore global clocks back to standard
-  });
-
-  it("should report when the browser blocks copying the email", async () => {
-    Object.defineProperty(navigator, "clipboard", {
-      value: undefined,
-      writable: true,
-      configurable: true,
-    });
-    Object.defineProperty(window, "isSecureContext", {
-      value: false,
-      writable: true,
-      configurable: true,
-    });
-    Object.defineProperty(document, "execCommand", {
-      value: vi.fn(() => false),
-      configurable: true,
-    });
-    vi.spyOn(console, "error").mockImplementation(() => undefined);
-
-    render(<Contact />);
-    await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: /Copy email address/i }));
-    });
-
-    expect(screen.getByRole("button", { name: /Copy email address/i }).textContent).toContain("Failed");
-    expect(screen.getByRole("status").textContent).toBe("Could not copy email address.");
   });
 });

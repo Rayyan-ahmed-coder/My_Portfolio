@@ -40,7 +40,7 @@ jobs:
       - name: "🟢 Setup Node.js Runtime (LTS Engine)"
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       - name: "📦 Install Deterministic Project Dependencies"
@@ -55,8 +55,8 @@ jobs:
       - name: "📡 TRUFFLEHOG LEAK SCAN"
         uses: trufflesecurity/trufflehog@main
         with:
-          base: ""
-          head: ${{ github.ref_name || github.head_ref }}
+          base: ${{ github.event.pull_request.base.sha || '' }}
+          head: ${{ github.event.pull_request.head.sha || github.sha }}
           extra_args: --results=verified,unknown
 
       # 🟢 HIGH-PERFORMANCE SECURITY TWEAK: Audits production packages only, ignoring noisy devDependencies
@@ -64,7 +64,7 @@ jobs:
         run: npm audit --only=prod --audit-level=high || true
 
       - name: "🧪 RUN AUTOMATED PORTFOLIO UNIT TESTS"
-        run: npm run test
+        run: npm test
         env:
           CI: true
 

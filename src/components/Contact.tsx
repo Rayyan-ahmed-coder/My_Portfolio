@@ -17,8 +17,7 @@ import {
 type FormStatus = "idle" | "submitting" | "success" | "email" | "error";
 type CopyStatus = "idle" | "copied" | "error";
 
-const EMAIL_ADDRESS = CONFIG.PUBLIC_EMAIL;
-const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
+const EMAIL_ADDRESS = CONFIG.PUBLIC_EMAIL.trim();
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
 export default function ContactSection(): React.JSX.Element {
@@ -73,6 +72,7 @@ export default function ContactSection(): React.JSX.Element {
 
   const handleFormSubmit = async (e: React.SubmitEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
+    const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
     if (isSubmittingRef.current) return;
 
     const form = e.currentTarget;
