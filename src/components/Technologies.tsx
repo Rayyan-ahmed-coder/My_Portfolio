@@ -29,7 +29,9 @@ function TechnologiesList(): React.JSX.Element {
               </h3>
             </div>
             <div className="skill-card-content">
-              <h3>{name}</h3>
+              <header>
+                <h3>{name}</h3>
+              </header>
               <p className="skill-description">{description}</p>
             </div>
             <span className="skill-card-footer">
@@ -50,10 +52,10 @@ export default function TechnologiesSection(): React.JSX.Element {
     <section className="skills section" id="skills" aria-labelledby="skills-title">
       <div className="container">
         <div className="section-heading">
-          <div>
+          <header>
             <p className="eyebrow">TOOLS OF THE TRADE</p>
             <h2 id="skills-title">A toolkit for making things.</h2>
-          </div>
+          </header>
           <p className="section-description">
             The technologies I use to shape interfaces, bring ideas to life and keep a project moving.
           </p>

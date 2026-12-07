@@ -1,10 +1,15 @@
-import { describe, it, expect, vi, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, act, cleanup } from "@testing-library/react";
 import Contact from "./Contact.tsx";
 
 describe("Components — Contact Form", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
   afterEach(() => {
     cleanup();
+    vi.useRealTimers();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
@@ -13,15 +18,10 @@ describe("Components — Contact Form", () => {
   it("should display all our form boxes on the screen", () => {
     render(<Contact />);
 
-    const nameInput = screen.getByLabelText("Name");
-    const emailInput = screen.getByLabelText("Email");
-    const messageInput = screen.getByLabelText("Message");
-    const submitButton = screen.getByRole("button", { name: /Send my message/i });
-
-    expect(nameInput).toBeDefined();
-    expect(emailInput).toBeDefined();
-    expect(messageInput).toBeDefined();
-    expect(submitButton).toBeDefined();
+    expect(screen.getByLabelText("Name")).toBeDefined();
+    expect(screen.getByLabelText("Email")).toBeDefined();
+    expect(screen.getByLabelText("Message")).toBeDefined();
+    expect(screen.getByRole("button", { name: /Send my message/i })).toBeDefined();
   });
 
   it("should show warning messages when submitting an empty form", () => {
@@ -39,22 +39,24 @@ describe("Components — Contact Form", () => {
     expect(emailInput.checkValidity()).toBe(false);
   });
 
-  // Web3Forms API submission when VITE_WEB3FORMS_KEY exists
   it("should process submissions successfully when inputs are valid", async () => {
     vi.stubEnv("VITE_WEB3FORMS_KEY", "test-web3forms-key");
 
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(() =>
-        Promise.resolve({
-          ok: true,
-          status: 200,
-          json: () => Promise.resolve({ success: true }),
-        }),
-      ),
+    const fetchSpy = vi.fn(() =>
+      Promise.resolve({
+        ok: true,
+        status: 200,
+        json: () => Promise.resolve({ success: true }),
+      }),
     );
+    vi.stubGlobal("fetch", fetchSpy);
 
     render(<Contact />);
+
+    // Simulate a human taking 2.5 seconds to type
+    act(() => {
+      vi.advanceTimersByTime(2500);
+    });
 
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Rayyan Ahmed" } });
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: "rayyan@example.com" } });
@@ -66,6 +68,7 @@ describe("Components — Contact Form", () => {
       fireEvent.click(screen.getByRole("button", { name: /Send my message/i }));
     });
 
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
     const statusMessage = screen.getByText("Thanks. Your message is on its way.");
     expect(statusMessage.getAttribute("role")).toBe("status");
   });
@@ -73,7 +76,6 @@ describe("Components — Contact Form", () => {
   it("should fall back to a mailto draft when VITE_WEB3FORMS_KEY is missing", async () => {
     vi.stubEnv("VITE_WEB3FORMS_KEY", "");
 
-    // Stub window.location so jsdom doesn't throw a navigation error and we can inspect href
     const mockLocation = { ...window.location, href: "" };
     vi.stubGlobal("location", mockLocation);
 
@@ -81,6 +83,11 @@ describe("Components — Contact Form", () => {
     vi.stubGlobal("fetch", fetchSpy);
 
     render(<Contact />);
+
+    // Simulate a human taking 2.5 seconds to type
+    act(() => {
+      vi.advanceTimersByTime(2500);
+    });
 
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Rayyan Ahmed" } });
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: "rayyan@example.com" } });
@@ -98,10 +105,30 @@ describe("Components — Contact Form", () => {
     expect(statusMessage.getAttribute("role")).toBe("status");
   });
 
+  it("should silently trap bots filling the honeypot or submitting too fast", async () => {
+    vi.stubEnv("VITE_WEB3FORMS_KEY", "test-web3forms-key");
+
+    const fetchSpy = vi.fn();
+    vi.stubGlobal("fetch", fetchSpy);
+
+    render(<Contact />);
+
+    // Fill normal fields + honeypot field immediately (< 2000ms)
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Spam Bot" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "bot@spam.com" } });
+    fireEvent.change(screen.getByLabelText("Message"), { target: { value: "Buy cheap SEO!" } });
+    fireEvent.change(screen.getByLabelText("Website"), { target: { value: "https://spam.com" } });
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: /Send my message/i }));
+    });
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(screen.getByText("Thanks. Your message is on its way.")).toBeDefined();
+  });
+
   it("should copy the email to the clipboard and change button text on click", async () => {
-    // Mock out the clipboard AND the secure context flag to align with your code guards
     const mockWriteText = vi.fn(() => Promise.resolve());
-    vi.useFakeTimers(); // Intercepts setTimeout so we can fast-forward time instantly!
 
     Object.defineProperty(navigator, "clipboard", {
       value: { writeText: mockWriteText },
@@ -123,20 +150,21 @@ describe("Components — Contact Form", () => {
       fireEvent.click(copyButton);
     });
 
-    // Verify your clipboard engine was called with your exact code path!
     expect(mockWriteText).toHaveBeenCalled();
-
-    // Check that your text state dynamically changed to your success check mark!
     expect(copyButton.textContent).toBe("Copied");
 
-    // Fast-forward your 2000ms custom timeout macro task to test the reset loop!
     act(() => {
       vi.advanceTimersByTime(2000);
     });
 
-    // Check that your button gracefully reset its text back to standard values
     expect(copyButton.textContent).toBe("Copy");
+  });
 
-    vi.useRealTimers(); // Restore global clocks back to standard
+  it("should enforce maxLength limits on all form inputs", () => {
+    render(<Contact />);
+
+    expect((screen.getByLabelText("Name") as HTMLInputElement).maxLength).toBe(100);
+    expect((screen.getByLabelText("Email") as HTMLInputElement).maxLength).toBe(254);
+    expect((screen.getByLabelText("Message") as HTMLTextAreaElement).maxLength).toBe(500);
   });
 });

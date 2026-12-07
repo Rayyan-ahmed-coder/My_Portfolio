@@ -90,7 +90,7 @@ export default defineConfig(({ mode }) => ({
     legalComments: "none",
     treeShaking: true,
     drop: ["debugger"],
-    pure: ["console.debug", "console.log"],
+    pure: ["console.debug", "console.log", "console.error", "console.info"],
   },
 
   build: {

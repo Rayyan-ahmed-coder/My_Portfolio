@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup } from "@testing-library/react";
-import { CONFIG } from "./config";
+import { CONFIG, RESUME_PDF_FILE } from "./config";
 
 describe("Checking config file's configuration to be similar", () => {
   afterEach(() => {
@@ -26,5 +26,9 @@ describe("Checking config file's configuration to be similar", () => {
     expect(observerThreshold).toBeGreaterThanOrEqual(0);
     expect(observerThreshold).toBeLessThanOrEqual(1);
     expect(observerThreshold).toBe(0.15);
+  });
+
+  it("should check resume pdf file constant", () => {
+    expect(RESUME_PDF_FILE).toBe("Rayyan_Ahmed_Khan_resume.pdf");
   });
 });

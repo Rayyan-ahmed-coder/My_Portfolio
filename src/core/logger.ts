@@ -13,6 +13,10 @@ export interface ErrorEventDetail {
   error: unknown;
 }
 
+const BADGE_STYLE =
+  "background: linear-gradient(100deg in oklch, #ef476f, #8b5cf6); color: #fff; padding: 3px 7px; border-radius: 4px; font-weight: 700;";
+const SCOPE_STYLE = "color: #8b5cf6; font-weight: 700;";
+
 /**
  * Determines if the current environment is set to development.
  * @returns True if development flag is active in environmental meta.
@@ -39,7 +43,7 @@ export const toError = (value: unknown): Error =>
  * @param args Variadic data payload parameters to output.
  */
 export const debug = (scope: string, ...args: unknown[]): void => {
-  if (isDev()) console.debug(`[${scope}]`, ...args);
+  if (isDev()) console.debug("%cPORTFOLIO%c", BADGE_STYLE, SCOPE_STYLE, `[${scope}]`, ...args);
 };
 
 /**
@@ -49,7 +53,13 @@ export const debug = (scope: string, ...args: unknown[]): void => {
  * @param error Optional secondary diagnostic failure layer.
  */
 export const warn = (scope: string, message: string, error?: unknown): void => {
-  console.warn(`[${scope}] ${message}`, error ?? "");
+  console.warn(
+    "%cPORTFOLIO%c",
+    BADGE_STYLE,
+    SCOPE_STYLE,
+    `[${scope}] ${message}`,
+    ...(error === undefined ? [] : [error]),
+  );
 };
 
 /**
@@ -59,7 +69,7 @@ export const warn = (scope: string, message: string, error?: unknown): void => {
  * @param error Raw caught execution exception element.
  */
 export const reportError = (scope: string, message: string, error: unknown): void => {
-  console.error(`[${scope}] ${message}`, error);
+  console.error("%cPORTFOLIO%c", BADGE_STYLE, SCOPE_STYLE, `[${scope}] ${message}`, error);
   try {
     document.dispatchEvent(
       new CustomEvent<ErrorEventDetail>(ERROR_EVENT, {
@@ -67,8 +77,19 @@ export const reportError = (scope: string, message: string, error: unknown): voi
       }),
     );
   } catch {
-    console.error("reportError() could not run correctly");
+    console.error("%cPORTFOLIO%c [logger] Failed to dispatch the error event.", BADGE_STYLE, SCOPE_STYLE);
   }
+};
+
+export const printConsoleWelcome = (): void => {
+  console.info(
+    "%c RAYYAN AHMED %c FRONTEND DEVELOPER\n%cThoughtful interfaces. Useful little details. A better web, one experience at a time.\n%cYou found the console easter egg 🎉. Thanks for being here!",
+    "background: #111827; color: #fff; padding: 7px 10px; border-radius: 6px 0 0 6px; font-weight: 800; letter-spacing: .08em;",
+    "background: linear-gradient(100deg, #ef476f, #8b5cf6); color: #fff; padding: 7px 10px; border-radius: 0 6px 6px 0; font-weight: 800; letter-spacing: .08em;",
+    "color: #64748b; font-size: 12px; line-height: 1.7; padding-top: 8px;",
+    "color: #10b981; font-weight: 700;",
+  );
+  console.info("%cGITHUB%c %s", BADGE_STYLE, SCOPE_STYLE, "https://github.com/Rayyan-ahmed-coder");
 };
 
 /**

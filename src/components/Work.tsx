@@ -67,10 +67,10 @@ export default function WorkSection(): React.JSX.Element {
     <section className="work section" id="work" aria-labelledby="work-title">
       <div className="container">
         <div className="section-heading">
-          <div>
+          <header>
             <p className="eyebrow">SELECTED WORK</p>
             <h2 id="work-title">Things I{`\u2019`}ve built.</h2>
-          </div>
+          </header>
           <p className="section-description">
             A selection of projects where I experiment, learn and turn ideas into working experiences.
           </p>
@@ -119,10 +119,10 @@ export default function WorkSection(): React.JSX.Element {
                     Selected build
                   </span>
                 </div>
-                <div className="project-preview-content">
+                <header className="project-preview-content">
                   <span>{p.preview[0]}</span>
                   <strong>{p.preview[1]}</strong>
-                </div>
+                </header>
                 <div className="project-preview-bottom">
                   <span>{p.type}</span>
                   <ArrowUpRight size={18} strokeWidth={1.8} />

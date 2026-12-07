@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { Search, Terminal, X, Zap, BarChart3, Activity } from "lucide-react";
 import { isMacPlatform, prefersReducedMotion } from "../core/utilities";
+import { reportError } from "../core/logger.js";
 import rawCommands from "../data/commands.json";
 
 interface CommandItem {
@@ -62,8 +63,8 @@ export function CommandPanel(): React.JSX.Element {
           window.open(cmd.target, "_blank", "noopener,noreferrer");
           break;
       }
-    } catch (err) {
-      console.error("Action execution exception channel:", err);
+    } catch (error) {
+      reportError("command-panel", "Command action failed", error);
     }
     onClose();
   }, []);

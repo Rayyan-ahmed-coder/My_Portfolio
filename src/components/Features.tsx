@@ -13,10 +13,10 @@ export default function FeaturesSection(): React.JSX.Element {
     <section className="features section" id="features" aria-labelledby="features-title">
       <div className="container">
         <div className="section-heading">
-          <div>
+          <header>
             <p className="eyebrow">THE EXPERIENCE, BY DESIGN</p>
             <h2 id="features-title">Good work is more than good looks.</h2>
-          </div>
+          </header>
           <p className="section-description">
             Four principles guide how I shape an interface—from its first impression to every detail in between.
           </p>
@@ -34,7 +34,9 @@ export default function FeaturesSection(): React.JSX.Element {
                   </div>
                 </div>
                 <div className="feature-card-copy">
-                  <h3 id={headerSlug}>{feature.title}</h3>
+                  <header>
+                    <h3 id={headerSlug}>{feature.title}</h3>
+                  </header>
                   <p>{feature.description}</p>
                 </div>
                 <ul aria-label={`${feature.title} principles`}>

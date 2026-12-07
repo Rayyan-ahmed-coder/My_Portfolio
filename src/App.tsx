@@ -1,24 +1,25 @@
 import React from "react";
-import UpdateNotification from "./components/UpdateNotification";
-import ScrollProgressIndicator from "./components/ScrollProgressIndicator";
-import MainNavbar from "./components/MainNavbar";
+import AboutSection from "./components/About";
+import AnalyticsSection from "./components/Analytics";
+import BuildApproach from "./components/BuildApproach";
+import { CommandPanel } from "./components/CommandPanel";
+import ContactSection from "./components/Contact";
+import FeaturesSection from "./components/Features";
+import SiteFooter from "./components/Footer";
 import HeroSection from "./components/Hero";
 import ImpactStrip from "./components/ImpactStrip";
-import WorkSection from "./components/Work";
-import TechnologiesSection from "./components/Technologies";
-import AboutSection from "./components/About";
-import BuildApproach from "./components/BuildApproach";
-import FeaturesSection from "./components/Features";
-import AnalyticsSection from "./components/Analytics";
-import ContactSection from "./components/Contact";
-import SiteFooter from "./components/Footer";
-import { CommandPanel } from "./components/CommandPanel";
-import "./css/style.css";
+import MainNavbar from "./components/MainNavbar";
+import ScrollProgressIndicator from "./components/ScrollProgressIndicator";
 import ScrollTopButton from "./components/ScrollTopButton";
+import TechnologiesSection from "./components/Technologies";
+import UpdateNotification from "./components/UpdateNotification";
+import WorkSection from "./components/Work";
+import { warn } from "./core/logger.js";
+import "./css/style.css";
 
 export default function App(): React.JSX.Element {
   if (typeof window === "undefined" || typeof document === "undefined") {
-    console.warn("Window or Document is undefined");
+    warn("react", "Window or Document is undefined");
     return <></>;
   }
 
@@ -27,9 +28,11 @@ export default function App(): React.JSX.Element {
       <UpdateNotification />
       <ScrollProgressIndicator />
       <aside aria-label="Skip to main content utility">
-        <a className="skip-link" href="#main-content">
-          Skip to content
-        </a>
+        <nav>
+          <a className="skip-link" href="#main-content">
+            Skip to content
+          </a>
+        </nav>
       </aside>
       <header className="site-header" id="site-header">
         <MainNavbar />
@@ -48,7 +51,9 @@ export default function App(): React.JSX.Element {
       <SiteFooter />
       <CommandPanel />
       <aside aria-label="Scroll to top utility">
-        <ScrollTopButton />
+        <nav>
+          <ScrollTopButton />
+        </nav>
       </aside>
     </>
   );

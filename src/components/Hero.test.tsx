@@ -1,5 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { RESUME_PDF_FILE } from "../core/config";
 import HeroSection from "./Hero";
 
 describe("Hero React component check", () => {
@@ -32,7 +33,7 @@ describe("Hero React component check", () => {
   it("check the two main buttons and its href attributes", () => {
     render(<HeroSection />);
 
-    const viewWorkBtn = screen.getByText("View my work");
+    const viewWorkBtn = screen.getByRole("link", { name: "View my work" });
     const letsTalkBtn = screen.getByRole("link", { name: "Let\u2019s talk" });
 
     expect(viewWorkBtn).toBeDefined();
@@ -40,6 +41,19 @@ describe("Hero React component check", () => {
     expect(viewWorkBtn.getAttribute("href")).toBe("#work");
     expect(letsTalkBtn).toBeDefined();
     expect(letsTalkBtn.getAttribute("href")).toBe("#contact");
+  });
+
+  it("renders resume view and download actions pointing to the portfolio PDF", () => {
+    render(<HeroSection />);
+
+    const viewResume = screen.getByRole("link", { name: "View resume" });
+    const downloadResume = screen.getByRole("link", { name: "Download resume" });
+
+    expect(viewResume.getAttribute("href")).toContain(RESUME_PDF_FILE);
+    expect(viewResume.getAttribute("target")).toBe("_blank");
+    expect(viewResume.getAttribute("rel")).toContain("noopener");
+    expect(downloadResume.getAttribute("href")).toBe(viewResume.getAttribute("href"));
+    expect(downloadResume.getAttribute("download")).toBe("Rayyan_Ahmed_CV.pdf");
   });
 
   it("render the scroll indicator link with the right destination and text", () => {

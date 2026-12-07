@@ -11,3 +11,5 @@ export const CONFIG = Object.freeze({
 });
 
 export type Config = typeof CONFIG;
+
+export const RESUME_PDF_FILE = "Rayyan_Ahmed_Khan_resume.pdf";

@@ -25,8 +25,10 @@ export default function ImpactStrip(): React.JSX.Element {
         {principles.map(({ icon: Icon, label, text }) => (
           <article className="impact-item" key={label}>
             <Icon className="impact-icon" size={24} aria-hidden="true" />
-            <div className="impact-content-wrapper">
-              <h2>{label}</h2>
+            <div className="impact-content-wrapper" data-reveal="slide-in-right">
+              <header>
+                <h2>{label}</h2>
+              </header>
               <p>{text}</p>
             </div>
           </article>

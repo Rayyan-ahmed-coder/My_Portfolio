@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, act } from "@testing-library/react";
+import { render, screen, act, fireEvent } from "@testing-library/react";
 import UpdateNotification from "./UpdateNotification.tsx";
 
 describe("Components — UpdateNotification Toast", () => {
@@ -38,14 +38,14 @@ describe("Components — UpdateNotification Toast", () => {
     localStorage.clear();
   });
 
-  // 🎯 TEST 1: Baseline Layout Existence Check
-  it("should render the updated status notification text when version hash changes", async () => {
+  it("shows a compact update message with its version and a dismiss control", () => {
     vi.stubGlobal("setTimeout", vi.fn());
 
     render(<UpdateNotification />);
 
-    expect(screen.getByText("Updated")).toBeDefined();
-    expect(screen.getByText("✓")).toBeDefined();
+    expect(screen.getByText("Portfolio updated")).toBeDefined();
+    expect(screen.getByText("v7.1")).toBeDefined();
+    expect(screen.getByRole("button", { name: "Dismiss update notification" })).toBeDefined();
   });
 
   // 🎯 TEST 2: Synchronous Early Exit Dismissal Check
@@ -57,7 +57,7 @@ describe("Components — UpdateNotification Toast", () => {
 
     render(<UpdateNotification />);
 
-    const updateTextCheck = screen.queryByText("Updated");
+    const updateTextCheck = screen.queryByText("Portfolio updated");
     expect(updateTextCheck).toBeNull();
   });
 
@@ -74,7 +74,7 @@ describe("Components — UpdateNotification Toast", () => {
     render(<UpdateNotification />);
 
     // Verify element existence to ensure layout ref binding completes
-    expect(screen.getByText("Updated")).toBeDefined();
+    expect(screen.getByText("Portfolio updated")).toBeDefined();
 
     // Trigger the captured timer sequence
     act(() => {
@@ -91,7 +91,21 @@ describe("Components — UpdateNotification Toast", () => {
     });
 
     // Confirm total unmounting sequence completes
-    const updateTextCheck = screen.queryByText("Updated");
+    const updateTextCheck = screen.queryByText("Portfolio updated");
     expect(updateTextCheck).toBeNull();
+  });
+
+  it("lets visitors dismiss the notification and remembers the version", () => {
+    vi.stubGlobal("setTimeout", vi.fn());
+
+    render(<UpdateNotification />);
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss update notification" }));
+
+    act(() => {
+      capturedAnimationInstance.onfinish?.();
+    });
+
+    expect(screen.queryByText("Portfolio updated")).toBeNull();
+    expect(localStorage.getItem("portfolio_version_key")).toBe("v7.1");
   });
 });

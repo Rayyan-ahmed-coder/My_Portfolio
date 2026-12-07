@@ -1,5 +1,6 @@
 import React from "react";
-import { ArrowDownRight, Compass, Gauge, Sparkles } from "lucide-react";
+import { ArrowDownRight, Compass, FileUser, Gauge, Sparkles } from "lucide-react";
+import { RESUME_PDF_FILE } from "../core/config";
 
 export default function AboutSection(): React.JSX.Element {
   return (
@@ -13,6 +14,15 @@ export default function AboutSection(): React.JSX.Element {
               <span className="about-heading-accent">Thoughtful by design.</span>
             </h2>
             <p className="about-heading-note">Frontend developer · maker of useful things for the web</p>
+            <a
+              href={`${import.meta.env.BASE_URL}${RESUME_PDF_FILE}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="about-view-resume"
+            >
+              <FileUser size={17} />
+              View Resume/CV
+            </a>
           </header>
 
           <div className="about-content" data-reveal>
@@ -37,7 +47,9 @@ export default function AboutSection(): React.JSX.Element {
                   <Compass size={18} aria-hidden="true" />
                 </span>
                 <div>
-                  <h3>Start with purpose</h3>
+                  <header>
+                    <h3>Start with purpose</h3>
+                  </header>
                   <p>Understand the people and problem before adding pixels.</p>
                 </div>
                 <span className="about-principle-number">01</span>
@@ -47,7 +59,9 @@ export default function AboutSection(): React.JSX.Element {
                   <Gauge size={18} aria-hidden="true" />
                 </span>
                 <div>
-                  <h3>Make it feel effortless</h3>
+                  <header>
+                    <h3>Make it feel effortless</h3>
+                  </header>
                   <p>Keep the experience clear, quick and comfortable to use.</p>
                 </div>
                 <span className="about-principle-number">02</span>
@@ -57,7 +71,9 @@ export default function AboutSection(): React.JSX.Element {
                   <Sparkles size={18} aria-hidden="true" />
                 </span>
                 <div>
-                  <h3>Care about the details</h3>
+                  <header>
+                    <h3>Care about the details</h3>
+                  </header>
                   <p>Thoughtful feedback and small touches make a product feel complete.</p>
                 </div>
                 <span className="about-principle-number">03</span>

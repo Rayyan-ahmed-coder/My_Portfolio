@@ -16,7 +16,7 @@ export default function MainNavbar(): React.JSX.Element {
 
   return (
     <nav className="navbar container" aria-label="Primary navigation">
-      <a className="logo" href="#home" aria-label="Rayyan Ahmed home">
+      <a className="logo" href="#home" title="Scroll to top" aria-label="Rayyan Ahmed home">
         <span className="logo-mark" aria-hidden="true">
           R
         </span>

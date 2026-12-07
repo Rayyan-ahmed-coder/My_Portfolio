@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
+import { printConsoleWelcome, reportError } from "./core/logger.js";
 
 const rootElement = document.getElementById("root");
 if (!rootElement) {
@@ -13,12 +14,14 @@ createRoot(rootElement).render(
   </StrictMode>,
 );
 
+printConsoleWelcome();
+
 const initEnhancements = async (): Promise<void> => {
   try {
     const { default: Portfolio } = await import("./app.js");
     new Portfolio();
-  } catch (err) {
-    console.error("Enhancement load failure:", err);
+  } catch (error) {
+    reportError("startup", "Enhancement load failed", error);
   }
 };
 
@@ -31,12 +34,3 @@ const defer = (task: () => void): void => {
 };
 
 defer(initEnhancements);
-// console.log((() => {
-//   const d = new Date();
-//   const pad = (n: number) => String(Math.floor(Math.abs(n))).padStart(2, '0');
-//   const off = -d.getTimezoneOffset();
-//   const sign = off >= 0 ? '+' : '-';
-//   const local = new Date(d.getTime() + off * 60000);
-//   const iso = `${local.toISOString().slice(0, 19)}${sign}${pad(off / 60)}:${pad(off % 60)}`;
-//   return iso;
-// })());

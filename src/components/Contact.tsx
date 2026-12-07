@@ -1,18 +1,21 @@
-import { CONFIG } from "../core/config";
-import type React from "react";
-import { useEffect, useRef, useState } from "react";
 import {
-  CircleUser,
-  AtSign,
-  MessageSquareText,
   ArrowDownRight,
   ArrowUpRight,
+  AtSign,
   Check,
+  CircleUser,
   Copy,
+  Download,
+  FileUser,
   GitBranch,
   Mail,
+  MessageSquareText,
   Send,
 } from "lucide-react";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
+import { CONFIG, RESUME_PDF_FILE } from "../core/config";
+import { debug, reportError } from "../core/logger.js";
 
 type FormStatus = "idle" | "submitting" | "success" | "email" | "error";
 type CopyStatus = "idle" | "copied" | "error";
@@ -26,6 +29,7 @@ export default function ContactSection(): React.JSX.Element {
   const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle");
   const [formStatus, setFormStatus] = useState<FormStatus>("idle");
   const [messageLength, setMessageLength] = useState<number>(0);
+  const resumeURL = `${import.meta.env.BASE_URL}${RESUME_PDF_FILE}`;
 
   useEffect(
     () => () => {
@@ -33,6 +37,8 @@ export default function ContactSection(): React.JSX.Element {
     },
     [],
   );
+
+  const formLoadedAtRef = useRef<number>(Date.now());
 
   const handleCopyEmail = async (): Promise<void> => {
     if (copyTimeoutRef.current) window.clearTimeout(copyTimeoutRef.current);
@@ -59,7 +65,7 @@ export default function ContactSection(): React.JSX.Element {
 
       nextCopyStatus = "copied";
     } catch (error) {
-      console.error("[Clipboard Pipeline Exception]:", error);
+      reportError("clipboard", "Could not copy the contact email", error);
       nextCopyStatus = "error";
     }
 
@@ -76,16 +82,28 @@ export default function ContactSection(): React.JSX.Element {
     if (isSubmittingRef.current) return;
 
     const form = e.currentTarget;
-    const nameInput = (form.elements.namedItem("name") as HTMLInputElement | null)?.value.trim() || "Visitor";
-    const emailInput = (form.elements.namedItem("email") as HTMLInputElement | null)?.value.trim() || "";
-    const messageInput = (form.elements.namedItem("message") as HTMLTextAreaElement | null)?.value.trim() || "";
-    const honeypot = (form.elements.namedItem("_honeypot_clearance_") as HTMLInputElement | null)?.value;
+    const honeypot = (form.elements.namedItem("website") as HTMLInputElement | null)?.value;
+    const submittedTooFast = Date.now() - formLoadedAtRef.current < 1750;
 
-    if (honeypot) {
+    if (honeypot || submittedTooFast) {
       form.reset();
       setMessageLength(0);
+      setFormStatus("success"); // Fake success so bots think it worked
       return;
     }
+
+    const nameInput = ((form.elements.namedItem("name") as HTMLInputElement | null)?.value.trim() || "Visitor").slice(
+      0,
+      100,
+    );
+    const emailInput = ((form.elements.namedItem("email") as HTMLInputElement | null)?.value.trim() || "").slice(
+      0,
+      254,
+    );
+    const messageInput = ((form.elements.namedItem("message") as HTMLTextAreaElement | null)?.value.trim() || "").slice(
+      0,
+      500,
+    );
 
     if (!nameInput || !emailInput || !messageInput) {
       setFormStatus("error");
@@ -136,9 +154,10 @@ export default function ContactSection(): React.JSX.Element {
       form.reset();
       setMessageLength(0);
       isSubmittingRef.current = false;
+      debug("contact", "Contact form submitted successfully.");
       setFormStatus("success");
     } catch (error) {
-      console.error("[Form Pipeline Exception]:", error);
+      reportError("contact", "Contact form submission failed", error);
       isSubmittingRef.current = false;
       setFormStatus("error");
     }
@@ -148,7 +167,7 @@ export default function ContactSection(): React.JSX.Element {
     <section className="contact section" id="contact" aria-labelledby="contact-title">
       <div className="container contact-container">
         <div className="contact-info-block">
-          <div className="contact-heading">
+          <header className="contact-heading">
             <p className="eyebrow">
               <span className="contact-eyebrow-dot" aria-hidden="true" /> OPEN TO GOOD IDEAS
             </p>
@@ -159,7 +178,7 @@ export default function ContactSection(): React.JSX.Element {
               <br />
               matter.
             </h2>
-          </div>
+          </header>
 
           <div className="contact-content">
             <p className="contact-lead">
@@ -221,11 +240,30 @@ export default function ContactSection(): React.JSX.Element {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Go to my Github profile"
-                className="social-link"
+                className="social-link contact-link"
               >
                 <GitBranch size={16} aria-hidden="true" />
                 GitHub
                 <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+              <a
+                href={resumeURL}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="View Resume/CV in a new tab"
+                className="contact-view-resume contact-link"
+              >
+                <FileUser size={17} aria-hidden="true" />
+                View Resume/CV
+              </a>
+              <a
+                href={resumeURL}
+                download={"Rayyan_Ahmed_CV.pdf"}
+                title="Download Resume/CV pdf file"
+                className="contact-download-resume contact-link"
+              >
+                <Download size={16} />
+                Download Resume/CV
               </a>
             </nav>
           </div>
@@ -239,7 +277,8 @@ export default function ContactSection(): React.JSX.Element {
           </div>
           <form onSubmit={handleFormSubmit} className="interactive-contact-form">
             <div className="contact-honeypot" aria-hidden="true">
-              <input type="text" name="_honeypot_clearance_" tabIndex={-1} autoComplete="off" />
+              <label htmlFor="user-website">Website</label>
+              <input type="text" id="user-website" name="website" tabIndex={-1} autoComplete="new-password" />
             </div>
 
             <div className="form-group-row">
@@ -254,6 +293,7 @@ export default function ContactSection(): React.JSX.Element {
                   type="text"
                   id="user-name"
                   name="name"
+                  maxLength={100}
                   required
                   placeholder="Your full name"
                   autoComplete="name"
@@ -272,6 +312,7 @@ export default function ContactSection(): React.JSX.Element {
                   type="email"
                   id="user-email"
                   name="email"
+                  maxLength={254}
                   required
                   placeholder="your@email.com"
                   autoComplete="email"
@@ -289,7 +330,10 @@ export default function ContactSection(): React.JSX.Element {
                   </span>
                   Message
                 </label>
-                <span id="user-message-counter" className={`char-counter ${messageLength > 400 ? "limit-near" : ""}`}>
+                <span
+                  id="user-message-counter"
+                  className={`char-counter ${messageLength > 400 ? (messageLength >= 500 ? "limit-reached" : "limit-near") : ""}`}
+                >
                   ({messageLength} / 500)
                 </span>
               </div>

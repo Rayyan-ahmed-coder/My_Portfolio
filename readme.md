@@ -1,152 +1,259 @@
 <div align="center">
 
-<!-- HEADER LOGO GRAPHIC -->
-<kbd>
-  <img src="https://githubusercontent.com" width="96" height="96" alt="Engine Core Code" style="border-radius: 12px; box-shadow: 0px 8px 30px rgba(0, 255, 102, 0.25);" />
-</kbd>
+<img src="./public/assets/images/og-image.png" alt="Rayyan Ahmed — Frontend Developer portfolio" width="100%">
 
-# ⚡ CORE ENGINE: ENGINE_RAYYAN_AHMED
-### HIGH-PERFORMANCE FRONTEND ARCHITECTURE • REACT 19 • COMPRESSED DISTRIBUTION TREE
+# Rayyan Ahmed — Frontend Developer
 
-[![Live Edge Deployment](https://shields.io)](https://github.io)
-[![Core Framework](https://shields.io)](https://react.dev)
-[![Asset Streamer](https://shields.io)](https://vite.dev)
+**A fast, accessible, and thoughtfully designed portfolio for ideas that deserve to feel real.**
 
-<p style="line-height: 1.8; font-size: 16px; max-width: 780px; color: #b3b3b3; font-weight: 500;">
-An isolated, production-grade interface engineered to demonstrate low-latency asynchronous component rendering, aggressive multi-format chunk splitting pipelines, and autonomous background service worker data-precaching configurations.
-</p>
+[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-Visit_Now-ef476f?style=for-the-badge&logo=githubpages&logoColor=white)](https://rayyan-ahmed-coder.github.io/My_Portfolio/)
+[![GitHub](https://img.shields.io/badge/GitHub-Rayyan--ahmed--coder-181717?style=for-the-badge&logo=github)](https://github.com/Rayyan-ahmed-coder)
+
+[![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-4-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 
 </div>
 
 ---
 
-## 💻 SYSTEM RUNTIME TELEMETRY
+## ✨ About
 
-| 📈 PERFORMANCE & BROWSING METRICS | ⚙️ ENGINE, COMPILER & INFRASTRUCTURE |
-| :--- | :--- |
-| **First Contentful Paint (FCP):** `> 1.15s` | **Type Boundary System:** Strict TypeScript Static Verification |
-| **Time to Interactive (TTI):** `0.00s (Service Worker Primed)` | **Styles Compilation:** Rust-backed LightningCSS Pipeline |
-| **Payload Scale Reduction:** `-89.4% via Brotli Binary Crushing` | **Caching Engine:** Google Workbox InjectManifest Manifest Tree |
-| **Core Web Vitals Engine Score:** `100 / 100 / 100 / 100` | **Continuous Deployment Node:** GitHub Actions Ubuntu Runner |
+This repository contains my personal developer portfolio: a responsive React 19 experience focused on **performance, accessibility, responsive design, and memorable interaction details**.
 
----
+It combines a polished visual identity with a practical frontend stack, automated testing and security checks, Lighthouse quality gates, PWA support, and a GitHub Actions deployment pipeline.
 
-## 🛡️ APPLICATION HARDENING & SECURITY AUDIT TRACKER
+The portfolio includes:
 
-This system implements enterprise-grade front-end security configurations to protect runtime integrity, eliminate data leaks, and shield vulnerable customer endpoints from vector exploitation.
-
-### 🔐 Implemented Security Controls
-
-| Vulnerability Vector | Threat Impact & Mitigation Mechanics | Resolution Strategy & State |
-| :--- | :--- | :--- |
-| **Missing Vulnerability Disclosure Channel** | Missing secure vector for white-hat security researchers to report exploits before public exposure. | **Fixed** • Integrated an official `SECURITY.md` policy file and deployed a production-grade, RFC 9116 compliant `security.txt` configuration record within the strict root `.well-known/` directory structure. |
-| **XSS Injection via Environment Variable Leaks** | Unauthorized client-side token exposure. Moved critical operational access channels to restricted builds. | **Fixed** • Local templates isolated under decoupled `.env.local` rules. |
-| **Third-Party API Script Manipulation** | Cross-Site Scripting (XSS) via contact form scripts. Wrapped inputs in dynamic escaping functions. | **Fixed** • Native HTML sanitization wrapper applied to the incoming `VITE_WEB3FORMS_KEY` string payload. |
-| **Stale Component Memory Leakage** | Asynchronous execution triggers runtime exceptions on missing DOM anchors (`Cannot read properties of null`). | **Fixed** • Implemented automatic destruction lifecycle hook clears via `window.clearTimeout()` routines. |
-| **Man-in-the-Middle (MitM) Packet Sniffing** | Unencrypted asset transfers over edge pipelines. Enforced security framing rules across target routes. | **Fixed** • Enforced strict HTTPS termination across all live distribution domain pathways. |
-
-### 🔍 RFC 9116 Vulnerability Disclosure Profile
-A secure, standardized disclosure map is fully deployed to process white-hat intelligence submissions. Independent researchers can query the system's live profile properties directly:
-
-* **Ingestion Gateway:** Direct submission via secure endpoint: `mailto:rayyan.workhost@gmail.com`
-* **Discovery Protocol:** Active system policies are verified under `/.well-known/security.txt` and tracked openly inside `SECURITY.md`.
-* **Validation Bounds:** Compliance tracking expiration date matches strict ISO 8601 targets (`Expires: 2027-08-16T12:00:00.000Z`).
+- A focused introduction and availability card
+- A project showcase
+- About and skills sections
+- An interactive Discover → Build → Launch process
+- Portfolio analytics generated from project data
+- A working contact form
+- Theme switching
+- Keyboard-friendly command navigation
+- Scroll progress and back-to-top controls
+- Offline support and update notifications
+- Resume and social links
 
 ---
 
-## 📡 APPLICATION BUNDLING & NETWORK LIFECYCLE
+## 🌐 Live
 
-```mermaid
-graph LR
-    User([🌐 Client Entrypoint]) --> SW{⚡ Workbox Intercept}
-    SW -- Cache Hit (0ms) --> Disk[🚀 Instant Cache Delivery]
-    SW -- Cache Miss --> Wire[📡 HTTP/2 Parallel Stream]
-    Wire --> Compr[🗜️ Level 11 Brotli Engine / Level 9 Gzip]
-    Compr --> Update[💾 Atomic Sync Cache Store]
-    Update --> VDOM[🎨 React 19 UI Flush]
+**[View the portfolio](https://rayyan-ahmed-coder.github.io/My_Portfolio/)**
 
-    style Disk fill:#113322,stroke:#00FF66,stroke-width:2px,color:#00FF66
-    style Compr fill:#221133,stroke:#bd34fe,stroke-width:1px,color:#fff
+The site is published with GitHub Pages at:
+
+```text
+https://rayyan-ahmed-coder.github.io/My_Portfolio/
 ```
 
 ---
 
-## 🛠️ DEEP ENGINEERING BREAKDOWNS
+## 🚀 Featured Projects
 
-> [!NOTE]
-> This repository enforces maximum asset minification structures. Core build optimization tools (`sw.ts`, `vite.config.ts`) remain decoupled from primary client parsing cycles to prevent runtime memory overhead.
-
-<details>
-<summary><strong>Production Asset Packaging & Cache Management Architecture</strong></summary>
-<br />
-
-The compiler pipeline runs initial asset compression tasks utilizing `esbuild`, partitions node vendor scripts into a shared hashed chunk configuration array, and handles native level 11 Brotli alongside level 9 Gzip sidecar rendering for text-based fragments exceeding `1 KB`. Small file payloads lower than `4096 bytes` undergo automatic inlining routines to save network handshakes. 
-
-The service worker stack intercepts assets like HTML, code modules, cascade styles, and font vectors directly into local storage matrices using a strict Network-First retrieval approach for root page documents. Because generic static pages engines omit the custom configuration tags required to serve `.br` or `.gz` sidecars natively over HTTP networks, an integrated CDN proxy handles automated compression header delivery during file transport layers.
-</details>
+| Project | Description | Stack | Link |
+|:--|:--|:--|:--|
+| **Calculator** | A responsive calculator for everyday arithmetic with a clean, accessible interface. | HTML, CSS, JavaScript | [Live demo](https://rayyan-ahmed-coder.github.io/Calculator/) |
+| **Air Jumper** | A browser game with canvas animation, collision detection, particles, and dynamic environments. | HTML Canvas, TypeScript | [Live demo](https://rayyan-ahmed-coder.github.io/Air_jumper.game/) |
+| **Personal Portfolio** | This portfolio experience, built as a component-driven and data-backed React application. | React, TypeScript, CSS | [Repository](https://github.com/Rayyan-ahmed-coder/My_Portfolio) |
 
 ---
 
-## 📦 COMPILATION BOOTSTRAP SEQUENCE
+## 🧰 Technology Stack
 
-Follow this sequential action sequence to clone the workspace architecture files and initialize local development compilers:
+### Core
 
-1. Clone the project source control tree using your terminal CLI:
-   ```bash
-   git clone https://github.com
-   ```
-2. Navigate directly into the root execution folder:
-   ```bash
-   cd My_Portfolio
-   ```
-3. Run a deterministic package installation to map all application dependencies against the strict lockfile manifest tracker:
-   ```bash
-   npm ci
-   ```
-4. Fire up the high-velocity local hot-reload dev runtime workspace:
-   ```bash
-   npm run dev
-   ```
-5. Trigger production compilation, tree-shaking algorithms, and micro-optimization routines:
-   ```bash
-   npm run build
-   ```
+| Technology | Usage |
+|:--|:--|
+| React 19 | Component-based interface and application structure |
+| TypeScript | Static typing and safer application code |
+| Vite 6 | Development server and production build pipeline |
+| CSS | Responsive layouts, themes, and micro-interactions |
+| Lucide React | Consistent interface icons |
 
----
+### Quality and tooling
 
-## 🛠️ LOCAL ENVIRONMENT SETUP
-
-Execute these baseline steps carefully to register project variables and configure isolated transmission pathways:
-
-1. Initialize repository files on your physical machine following the bootstrap sequence above.
-2. Confirm dependency layers are verified and compiled cleanly into the local application tree using `npm ci`.
-3. Generate a dedicated safe application credentials template by copying the primary key layout format:
-   ```bash
-   cp .env.example .env.local
-   ```
-4. Open the freshly created file block (`.env.local`) and map your actual development keys to the configuration variable:
-   ```ini
-   VITE_WEB3FORMS_KEY="your-private-web3forms-token-here"
-   ```
-5. Spin up the development server engine at `localhost:5173` by running:
-   ```bash
-   npm run dev
-   ```
+| Tool | Purpose |
+|:--|:--|
+| Vitest | Unit and component testing |
+| Testing Library | Accessibility-oriented React testing |
+| ESLint | Code quality and React/TypeScript rules |
+| Prettier | Consistent source formatting |
+| Lightning CSS | CSS transformation and optimization |
+| Lighthouse CI | Performance, accessibility, SEO, and best-practice checks |
+| GitHub Actions | Validation and deployment automation |
 
 ---
 
-## 📬 SYSTEM ENGINEERING INQUIRIES
+## 🏗️ Architecture
 
-For deep core architectural audits, security vulnerability reviews, or system integration design proposals, open an active ticket inside the repository tracker or utilize our secure routing pathways:
+```mermaid
+flowchart LR
+    A[React UI] --> B[Typed Components]
+    B --> C[JSON Project Data]
+    B --> D[JSON Feature Data]
+    B --> E[Theme and Navigation Modules]
+    A --> F[Command Panel]
+    A --> G[Service Worker]
+    G --> H[App Shell Cache]
+    G --> I[Offline Page]
+    J[Vite Build] --> K[Optimized Assets]
+    K --> L[GitHub Pages]
+    M[GitHub Actions] --> J
+    M --> N[Tests and Lint]
+    M --> O[CodeQL and Secret Scan]
+```
 
-* **Professional Delivery Node:** `rayyan.workhost@gmail.com`
-* **Secure Platform Network:** [rayyan-ahmed-coder.github.io/My_Portfolio/](https://github.io)
+Key project areas:
+
+- `src/components/` — React sections and interactive UI
+- `src/data/` — Project, technology, feature, and command data
+- `src/modules/` — Theme, navigation, scrolling, and cursor behavior
+- `src/core/` — Shared configuration and utilities
+- `src/css/style.css` — Main design system and responsive styles
+- `src/sw.ts` — Custom inject-manifest service worker
+- `.github/workflows/pipeline.yml` — CI validation and GitHub Pages deployment
 
 ---
+
+## ⚡ Experience Highlights
+
+- **Responsive by default** — layouts adapt across mobile, tablet, laptop, and wide screens
+- **Accessible interactions** — semantic markup, keyboard navigation, skip links, and reduced-motion support
+- **Theme-aware** — light and dark themes with persistent local preferences
+- **PWA-ready** — installable app metadata, precaching, runtime image caching, updates, and offline fallback
+- **Performance-oriented** — hashed chunks, React vendor splitting, asset inlining, tree shaking, and Brotli/Gzip compression
+- **SEO-ready** — canonical URL, Open Graph and Twitter metadata, sitemap, robots file, and JSON-LD structured data
+- **Privacy-conscious** — strict-origin referrer policy and an explicit content security policy
+
+---
+
+## 🛠️ Local Development
+
+### Prerequisites
+
+- Node.js 22 or newer
+- npm
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Rayyan-ahmed-coder/My_Portfolio.git
+cd My_Portfolio
+```
+
+### 2. Install dependencies
+
+```bash
+npm ci
+```
+
+### 3. Configure the contact form
+
+Copy the example environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+Set your Web3Forms access key:
+
+```dotenv
+VITE_WEB3FORMS_KEY="your_web3forms_access_key"
+```
+
+> Keep real keys outside source control. `.env.local` is excluded by the repository's local environment setup.
+
+### 4. Start development
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+---
+
+## 📋 Available Scripts
+
+| Command | Description |
+|:--|:--|
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run typecheck` | Type-check both the app and service worker |
+| `npm test` | Run the Vitest suite once |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run coverage` | Generate test coverage |
+| `npm run lint` | Lint the workspace |
+| `npm run format:check` | Check source formatting |
+| `npm run format` | Format source files |
+
+---
+
+## 🔐 Security
+
+Security findings should not be opened as public issues or pull requests.
+
+- Read the [Security Policy](./SECURITY.md)
+- Review the public [.well-known/security.txt](./public/.well-known/security.txt)
+- Report vulnerabilities responsibly by email: **rayyan.workhost@gmail.com**
+
+The CI workflow includes secret scanning, CodeQL analysis, dependency auditing, tests, linting, and formatting checks before deployment.
+
+---
+
+## 🔁 Deployment Pipeline
+
+Every push and pull request to `main`, `master`, or `dev` triggers validation. A push to `main` additionally builds and publishes the site to GitHub Pages after the checks pass.
+
+The workflow uses Node.js 22 and runs:
+
+- Prettier formatting checks
+- ESLint
+- TruffleHog secret scanning
+- Production dependency audit
+- Vitest tests
+- CodeQL static analysis
+- Lighthouse CI
+- GitHub Pages deployment
+
+---
+
+## 🤝 Contributing
+
+Ideas and improvements are welcome.
+
+1. Fork the repository
+2. Create a descriptive branch
+3. Make focused changes
+4. Run `npm run typecheck`, `npm test`, and `npm run lint`
+5. Open a pull request
+
+For substantial design or architecture changes, open an issue first so the approach can be discussed.
+
+---
+
+## 📬 Contact
+
+- **Email:** [rayyan.workhost@gmail.com](mailto:rayyan.workhost@gmail.com)
+- **Portfolio:** [rayyan-ahmed-coder.github.io/My_Portfolio](https://rayyan-ahmed-coder.github.io/My_Portfolio/)
+- **GitHub:** [github.com/Rayyan-ahmed-coder](https://github.com/Rayyan-ahmed-coder)
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](./LICENSE).
 
 <div align="center">
-<p style="font-size: 11px; color: #666666; font-family: monospace; letter-spacing: 2px;">
-[ENG_STATE: MAXIMUM_HARDENING] // SEC_HASH: e59752d // ARCHITECTED BY 
-RAYYAN AHMED
-</p>
+
+**Built with curiosity, care, and React.**
+
+<sub>Rayyan Ahmed — Frontend Developer</sub>
+
 </div>

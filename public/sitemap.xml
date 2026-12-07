@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://sitemaps.org" xmlns:image="http://google.com">
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://rayyan-ahmed-coder.github.io/My_Portfolio/</loc>
     <lastmod>2026-11-26T22:44:48+04:00</lastmod>
     <changefreq>weekly</changefreq>
     <image:image>
-      <image:loc>https://github.io/assets/icons/favicon.svg</image:loc>
+      <image:loc>https://rayyan-ahmed-coder.github.io/My_Portfolio/assets/icons/favicon.svg</image:loc>
     </image:image>
   </url>
 </urlset>

@@ -36,10 +36,10 @@ export default function AnalyticsSection(): React.JSX.Element {
     <section className="analytics section" id="analytics" aria-labelledby="analytics-title">
       <div className="container">
         <div className="section-heading">
-          <div>
+          <header>
             <p className="eyebrow">THE NUMBERS, HONESTLY</p>
             <h2 id="analytics-title">A snapshot of what I build.</h2>
-          </div>
+          </header>
           <p className="section-description">
             A data-driven breakdown of the projects in this portfolio—calculated directly from their categories and tech
             tags, not made-up performance scores.
@@ -72,10 +72,10 @@ export default function AnalyticsSection(): React.JSX.Element {
         <div className="analytics-panels">
           <section className="analytics-panel" aria-labelledby="analytics-categories-title">
             <div className="analytics-panel-heading">
-              <div>
+              <header>
                 <span className="analytics-overline">01 / PROJECT MIX</span>
                 <h3 id="analytics-categories-title">What I make</h3>
-              </div>
+              </header>
               <span className="analytics-panel-count">{PROJECT_COUNT} builds</span>
             </div>
             <ul className="analytics-bars">
@@ -102,10 +102,10 @@ export default function AnalyticsSection(): React.JSX.Element {
 
           <section className="analytics-panel analytics-stack-panel" aria-labelledby="analytics-stack-title">
             <div className="analytics-panel-heading">
-              <div>
+              <header>
                 <span className="analytics-overline">02 / TOOLKIT</span>
                 <h3 id="analytics-stack-title">What{`\u2019`}s in the stack</h3>
-              </div>
+              </header>
               <span className="analytics-panel-count">{TECHNOLOGIES.length} tags</span>
             </div>
             <ul className="analytics-tech-list">
